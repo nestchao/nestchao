@@ -10,6 +10,13 @@
   <img src="assets/cards/impact-desktop.svg" alt="Impact: total installs from GitHub release downloads, total stars, profile views, and installs by project." width="100%">
 </picture>
 
+<br>
+
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/cards/activity-mobile.svg">
+  <img src="assets/cards/activity-desktop.svg" alt="Activity over the last 12 months: commits, contributions, current and longest streak, and a contribution heatmap with the current streak highlighted." width="100%">
+</picture>
+
 <br><br>
 
 ### Selected work
@@ -65,5 +72,5 @@
 <p align="center">
   <img src="https://komarev.com/ghpvc/?username=nestchao&label=profile%20views&color=111113&style=flat-square" alt="Profile views">
   <br>
-  <sub>Installs, stars and languages refresh daily from the GitHub API.</sub>
+  <sub>Installs, stars, commits and streaks refresh daily from the GitHub API.</sub>
 </p>

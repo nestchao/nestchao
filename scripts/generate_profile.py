@@ -7,6 +7,7 @@ Two steps, both standard-library only:
              downloads, languages) and the profile view
              counter, then caches them in assets/data/profile.json. Anything
              that fails to load keeps its last known value.
+   The contribution calendar (commits, streaks) comes from the GraphQL API.
 2. render  - draws desktop + mobile SVG cards into assets/cards/.
 
 Usage:
@@ -187,6 +188,9 @@ def icon(kind: str, x: float, y: float, size: float = 14, color: str = C["text"]
         "fork": '<circle cx="4.5" cy="3.5" r="1.7"/><circle cx="11.5" cy="3.5" r="1.7"/><circle cx="8" cy="12.5" r="1.7"/>'
         '<path d="M4.5 5.2v1.3c0 1 .8 1.8 1.8 1.8h3.4c1 0 1.8-.8 1.8-1.8V5.2M8 8.3v2.5"/>',
         "download": '<path d="M8 2v8.2M4.6 7l3.4 3.4L11.4 7M2.5 13.5h11" stroke-linecap="round" stroke-linejoin="round"/>',
+        "commit": '<circle cx="8" cy="8" r="2.6"/><path d="M1.5 8h3.9M10.6 8h3.9" stroke-linecap="round"/>',
+        "flame": '<path d="M8 14.4c2.7 0 4.6-1.9 4.6-4.5 0-2.4-1.5-3.7-2.4-5.6-.4 1.5-1.2 2.3-2 2.6.2-2.2-.6-4.2-2.4-5.3.3 2.6-2.4 4.2-2.4 7.5 0 2.9 2 5.3 4.6 5.3z" stroke-linejoin="round"/>',
+        "grid": '<rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/>',
         "eye": '<path d="M1.5 8s2.4-4.6 6.5-4.6S14.5 8 14.5 8s-2.4 4.6-6.5 4.6S1.5 8 1.5 8z" stroke-linejoin="round"/><circle cx="8" cy="8" r="2"/>',
     }
     scale = size / 16
@@ -337,6 +341,102 @@ def profile_views() -> int | None:
         return None
 
 
+CONTRIB_QUERY = """
+query($login: String!) {
+  user(login: $login) {
+    contributionsCollection {
+      totalCommitContributions
+      contributionCalendar {
+        totalContributions
+        weeks { contributionDays { date contributionCount } }
+      }
+    }
+  }
+}
+"""
+
+
+def graphql(query: str, variables: dict) -> dict | None:
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if token:
+        request = urllib.request.Request(
+            "https://api.github.com/graphql",
+            data=json.dumps({"query": query, "variables": variables}).encode("utf-8"),
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+                "User-Agent": "profile-readme-cards",
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=40) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
+            return None
+    elif shutil.which("gh"):
+        args = ["gh", "api", "graphql", "-f", f"query={query}"]
+        for key, value in variables.items():
+            args += ["-F", f"{key}={value}"]
+        result = subprocess.run(args, capture_output=True, text=True, timeout=60)
+        try:
+            payload = json.loads(result.stdout)
+        except json.JSONDecodeError:
+            return None
+    else:
+        return None
+    if not isinstance(payload, dict) or payload.get("errors") or not payload.get("data"):
+        return None
+    return payload["data"]
+
+
+def level(count: int) -> int:
+    """Bucket a day's contributions into 0 (none) to 5 (busiest)."""
+    for lvl, ceiling in enumerate((0, 2, 5, 10, 20)):
+        if count <= ceiling:
+            return lvl
+    return 5
+
+
+def streaks(counts: list[int]) -> tuple[int, int]:
+    longest = run = 0
+    for count in counts:
+        run = run + 1 if count > 0 else 0
+        longest = max(longest, run)
+    # Today does not break the streak until the day is over.
+    index = len(counts) - 1
+    if index >= 0 and counts[index] == 0:
+        index -= 1
+    current = 0
+    while index >= 0 and counts[index] > 0:
+        current += 1
+        index -= 1
+    return current, longest
+
+
+def contribution_activity() -> dict | None:
+    data = graphql(CONTRIB_QUERY, {"login": LOGIN})
+    if not data or not data.get("user"):
+        return None
+    collection = data["user"]["contributionsCollection"]
+    calendar = collection["contributionCalendar"]
+    days = sorted(
+        (d["date"], int(d["contributionCount"])) for week in calendar["weeks"] for d in week["contributionDays"]
+    )
+    counts = [count for _, count in days]
+    current, longest = streaks(counts)
+    return {
+        "as_of": days[-1][0] if days else None,
+        "commits": int(collection["totalCommitContributions"]),
+        "contributions": int(calendar["totalContributions"]),
+        "current_streak": current,
+        "longest_streak": longest,
+        "best_day": max(counts, default=0),
+        "active_days": sum(1 for c in counts if c > 0),
+        "days": [[day, level(count)] for day, count in days],
+    }
+
+
 def load_cache() -> dict:
     if DATA_FILE.exists():
         return json.loads(DATA_FILE.read_text(encoding="utf-8"))
@@ -391,6 +491,12 @@ def fetch(cache: dict) -> dict:
         if langs is not None:
             entry["languages"] = langs
         data["repos"][name] = entry
+
+    activity = contribution_activity()
+    if activity is not None:
+        data["activity"] = activity
+    else:
+        print("  ! contribution calendar unavailable, keeping cached activity", file=sys.stderr)
 
     views = profile_views()
     if views is not None:
@@ -534,6 +640,146 @@ def impact_mobile(data: dict) -> str:
     return svg(W, H, "Impact", desc, body)
 
 
+HEAT = ["#F1F2F4", "#DADCE0", "#B4B8BE", "#868A92", "#4D5057", "#111113"]
+MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
+
+
+def activity_metrics(act: dict) -> list[tuple[str, str, str, str, str]]:
+    def days(n):
+        return "day" if n == 1 else "days"
+
+    cur, best = act.get("current_streak"), act.get("longest_streak")
+    return [
+        ("commit", "COMMITS", fmt(act.get("commits")), "", "in the last 12 months"),
+        ("grid", "CONTRIBUTIONS", fmt(act.get("contributions")), "", "commits, PRs, issues, reviews"),
+        ("flame", "CURRENT STREAK", fmt(cur), days(cur or 0), "days in a row, up to today"),
+        ("flame", "LONGEST STREAK", fmt(best), days(best or 0), "best run this year"),
+    ]
+
+
+def heatmap(act: dict, x: float, y: float, width: float, weeks: int, label_size: float) -> tuple[list[str], float]:
+    days = act.get("days") or []
+    columns = min(weeks, (len(days) + 6) // 7)
+    start = max(0, ((len(days) + 6) // 7 - columns) * 7)
+    visible = days[start:]
+    step = width / columns
+    cell = step * 0.8
+    streak_from = len(days) - (act.get("current_streak") or 0)
+    # A zero today does not end the streak, so shift the highlight back a day.
+    if days and days[-1][1] == 0 and act.get("current_streak"):
+        streak_from -= 1
+    out = []
+    last_label = -10
+    prev_month = None
+    for col in range(columns):
+        week = visible[col * 7 : col * 7 + 7]
+        if not week:
+            break
+        month = int(week[0][0][5:7])
+        if month != prev_month and col - last_label >= 3 and (col > 0 or int(week[0][0][8:10]) <= 7):
+            out.append(t(x + col * step, y - 9, MONTHS[month - 1], label_size, C["dim"], mono=True, spacing=0.6))
+            last_label = col
+        prev_month = month
+    for i, (_, lvl) in enumerate(visible):
+        col, row = divmod(i, 7)
+        absolute = start + i
+        in_streak = absolute >= streak_from and lvl > 0
+        fill = C["accent"] if in_streak else HEAT[lvl]
+        opacity = f' fill-opacity="{0.45 + 0.11 * lvl:.2f}"' if in_streak else ""
+        out.append(
+            f'<rect x="{x + col * step:.1f}" y="{y + row * step:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="{cell * 0.22:.1f}" fill="{fill}"{opacity}/>'
+        )
+    return out, 7 * step - (step - cell)
+
+
+def heat_legend(x_right: float, y: float, size: float, cell: float) -> list[str]:
+    out = []
+    cursor = x_right
+    label = "current streak"
+    cursor -= sans_width(label, size)
+    out.append(t(cursor, y, label, size, C["dim"]))
+    cursor -= cell + 6
+    out.append(f'<rect x="{cursor:.1f}" y="{y - cell + 1:.1f}" width="{cell}" height="{cell}" rx="{cell * 0.22:.1f}" fill="{C["accent"]}"/>')
+    cursor -= 22
+    out.append(t(cursor, y, "More", size, C["dim"], anchor="end"))
+    cursor -= sans_width("More", size) + 6 + len(HEAT) * (cell + 3)
+    for i, color in enumerate(HEAT):
+        out.append(f'<rect x="{cursor + i * (cell + 3):.1f}" y="{y - cell + 1:.1f}" width="{cell}" height="{cell}" rx="{cell * 0.22:.1f}" fill="{color}"/>')
+    out.append(t(cursor - 6, y, "Less", size, C["dim"], anchor="end"))
+    return out
+
+
+def activity_desc(act: dict) -> str:
+    return (
+        f"Activity over the last 12 months: {fmt(act.get('commits'))} commits, "
+        f"{fmt(act.get('contributions'))} contributions, current streak {fmt(act.get('current_streak'))} days, "
+        f"longest streak {fmt(act.get('longest_streak'))} days, best day {fmt(act.get('best_day'))} contributions, "
+        f"{fmt(act.get('active_days'))} active days. Includes a contribution heatmap."
+    )
+
+
+def activity_desktop(data: dict) -> str:
+    W, H = 880, 396
+    act = data.get("activity") or {}
+    col = (W - 80) / 4
+    body = [
+        t(40, 46, "ACTIVITY", 11, C["muted"], mono=True, spacing=1.6),
+        t(W - 40, 46, "LAST 12 MONTHS", 10.5, C["dim"], mono=True, anchor="end", spacing=1.0),
+        hline(40, W - 40, 64),
+    ]
+    for i, (kind, label, value, unit, caption) in enumerate(activity_metrics(act)):
+        x = 40 + i * col + (22 if i else 0)
+        body.append(icon(kind, x, 88, 14, C["accent"] if kind == "flame" and i == 2 else C["text"]))
+        body.append(t(x + 21, 100, label, 10.5, C["muted"], mono=True, spacing=1.2))
+        body.append(t(x - 2, 152, value, 46, weight=300, spacing=-1.2))
+        if unit:
+            body.append(t(x + sans_width(value, 46) * 0.95 + 4, 152, unit, 15, C["dim"]))
+        body.append(t(x, 178, caption, 12, C["dim"]))
+        if i:
+            body.append(vline(40 + i * col, 84, 182))
+    body.append(hline(40, W - 40, 204))
+    cells, grid_h = heatmap(act, 40, 240, W - 80 + 3, 53, 9.5)
+    body.extend(cells)
+    fy = 240 + grid_h + 34
+    body.append(
+        t(40, fy, f"Best day {fmt(act.get('best_day'))} contributions  ·  {fmt(act.get('active_days'))} active days", 12, C["dim"])
+    )
+    body.extend(heat_legend(W - 40, fy, 12, 10))
+    H = int(fy + 26)
+    return svg(W, H, "Activity", activity_desc(act), body)
+
+
+def activity_mobile(data: dict) -> str:
+    W = 480
+    act = data.get("activity") or {}
+    body = [
+        t(28, 46, "ACTIVITY", 13, C["muted"], mono=True, spacing=1.6),
+        t(W - 28, 46, "LAST 12 MONTHS", 12, C["dim"], mono=True, anchor="end", spacing=0.8),
+        hline(28, W - 28, 66),
+    ]
+    for i, (kind, label, value, unit, caption) in enumerate(activity_metrics(act)):
+        cx = 28 + (i % 2) * 222
+        cy = 104 + (i // 2) * 112
+        label = label.replace("CONTRIBUTIONS", "CONTRIB.")
+        body.append(icon(kind, cx, cy - 13, 15, C["accent"] if i == 2 else C["text"]))
+        body.append(t(cx + 23, cy, label, 12.5, C["muted"], mono=True, spacing=1.0))
+        body.append(t(cx - 2, cy + 50, value, 44, weight=300, spacing=-1.2))
+        if unit:
+            body.append(t(cx + sans_width(value, 44) * 0.95 + 4, cy + 50, unit, 16, C["dim"]))
+        body.append(t(cx, cy + 74, caption.replace("commits, PRs, issues, reviews", "commits, PRs, issues"), 13.5, C["dim"]))
+    body.append(vline(240, 84, 300))
+    body.append(hline(28, W - 28, 196))
+    body.append(hline(28, W - 28, 318))
+    body.append(t(28, 350, "LAST 26 WEEKS", 12, C["dim"], mono=True, spacing=1.0))
+    cells, grid_h = heatmap(act, 28, 384, W - 56 + 3, 26, 11)
+    body.extend(cells)
+    fy = 384 + grid_h + 36
+    body.append(t(28, fy, f"Best day {fmt(act.get('best_day'))}  ·  {fmt(act.get('active_days'))} active days", 14, C["dim"]))
+    body.extend(heat_legend(W - 28, fy + 30, 13, 11))
+    H = int(fy + 56)
+    return svg(W, H, "Activity", activity_desc(act), body)
+
+
 def lang_share(entry: dict, top: int = 3) -> list[tuple[str, float]]:
     langs = entry.get("languages") or []
     total = sum(size for _, size in langs) or 1
@@ -562,7 +808,10 @@ def lang_bar(shares: list[tuple[str, float]], x: float, y: float, width: float, 
 def sans_width(text: str, size: float) -> float:
     """Rough advance width of Space Grotesk text, good enough for layout."""
     narrow, wide = set("iljtfrI.,:;'!|() "), set("mwMWOQGCD%")
-    units = sum(0.32 if ch in narrow else 0.82 if ch in wide else 0.68 if ch.isupper() else 0.56 for ch in text)
+    units = sum(
+        0.32 if ch in narrow else 0.4 if ch == "1" else 0.82 if ch in wide else 0.68 if ch.isupper() else 0.56
+        for ch in text
+    )
     return units * size
 
 
@@ -745,6 +994,8 @@ def render(data: dict) -> None:
         "header-mobile.svg": header_mobile(),
         "impact-desktop.svg": impact_desktop(data),
         "impact-mobile.svg": impact_mobile(data),
+        "activity-desktop.svg": activity_desktop(data),
+        "activity-mobile.svg": activity_mobile(data),
     }
     for index, item in enumerate(FEATURED, start=1):
         entry = data.get("repos", {}).get(item["repo"], {})

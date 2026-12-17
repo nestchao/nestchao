@@ -16,6 +16,7 @@ python scripts/generate_profile.py --render-only                     # render fr
 | Installs | Sum of release asset downloads across every public, non-fork repository |
 | Stars | Sum of stargazers across the same repositories |
 | Profile views | The [komarev](https://github.com/antonkomarev/github-profile-views-counter) counter whose badge sits in the README footer |
+| Commits, streaks, heatmap | The contribution calendar from the GraphQL API (last 12 months) |
 | Per-project languages | Language bytes from the GitHub API |
 
 Everything is cached in `assets/data/profile.json`. If a request fails, the
@@ -27,6 +28,8 @@ last known value is kept rather than drawn as zero.
 
 - `header-*` — name, tagline, focus areas
 - `impact-*` — installs, stars, profile views, and installs per featured project
+- `activity-*` — commits, contributions, current and longest streak, and a
+  contribution heatmap with the current streak in blue
 - `repo-<slug>-*` — one card per featured project: stats, languages, and a
   "How it works" diagram of what the project does
 

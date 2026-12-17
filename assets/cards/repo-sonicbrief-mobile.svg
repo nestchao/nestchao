@@ -30,13 +30,13 @@
   <text x="28.0" y="221.0" class="m" font-size="13" font-weight="400" fill="#9A9EA6">Kotlin · Tauri · faster-whisper · MCP · Chrome</text>
   <g transform="translate(28.0 241.4) scale(1.062)" fill="none" stroke="#111113" stroke-width="1.4"><path d="M8 1.6l1.95 3.96 4.37.64-3.16 3.08.75 4.35L8 11.58l-3.91 2.05.75-4.35L1.68 6.2l4.37-.64z" stroke-linejoin="round"/></g>
   <text x="52.6" y="257.0" class="s" font-size="17" font-weight="600" fill="#111113">1</text>
-  <text x="67.6" y="257.0" class="s" font-size="17" font-weight="400" fill="#9A9EA6">star</text>
-  <g transform="translate(124.8 241.4) scale(1.062)" fill="none" stroke="#111113" stroke-width="1.4"><circle cx="4.5" cy="3.5" r="1.7"/><circle cx="11.5" cy="3.5" r="1.7"/><circle cx="8" cy="12.5" r="1.7"/><path d="M4.5 5.2v1.3c0 1 .8 1.8 1.8 1.8h3.4c1 0 1.8-.8 1.8-1.8V5.2M8 8.3v2.5"/></g>
-  <text x="149.4" y="257.0" class="s" font-size="17" font-weight="600" fill="#111113">1</text>
-  <text x="164.4" y="257.0" class="s" font-size="17" font-weight="400" fill="#9A9EA6">fork</text>
-  <g transform="translate(221.5 241.4) scale(1.062)" fill="none" stroke="#111113" stroke-width="1.4"><path d="M8 2v8.2M4.6 7l3.4 3.4L11.4 7M2.5 13.5h11" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <text x="246.2" y="257.0" class="s" font-size="17" font-weight="600" fill="#111113">97</text>
-  <text x="271.2" y="257.0" class="s" font-size="17" font-weight="400" fill="#9A9EA6">installs</text>
+  <text x="64.8" y="257.0" class="s" font-size="17" font-weight="400" fill="#9A9EA6">star</text>
+  <g transform="translate(121.9 241.4) scale(1.062)" fill="none" stroke="#111113" stroke-width="1.4"><circle cx="4.5" cy="3.5" r="1.7"/><circle cx="11.5" cy="3.5" r="1.7"/><circle cx="8" cy="12.5" r="1.7"/><path d="M4.5 5.2v1.3c0 1 .8 1.8 1.8 1.8h3.4c1 0 1.8-.8 1.8-1.8V5.2M8 8.3v2.5"/></g>
+  <text x="146.6" y="257.0" class="s" font-size="17" font-weight="600" fill="#111113">1</text>
+  <text x="158.7" y="257.0" class="s" font-size="17" font-weight="400" fill="#9A9EA6">fork</text>
+  <g transform="translate(215.8 241.4) scale(1.062)" fill="none" stroke="#111113" stroke-width="1.4"><path d="M8 2v8.2M4.6 7l3.4 3.4L11.4 7M2.5 13.5h11" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="240.5" y="257.0" class="s" font-size="17" font-weight="600" fill="#111113">97</text>
+  <text x="265.5" y="257.0" class="s" font-size="17" font-weight="400" fill="#9A9EA6">installs</text>
   <line x1="28" y1="285" x2="452" y2="285" stroke="#EEEFF1"/>
   <text x="28.0" y="319.0" class="m" font-size="12" font-weight="400" fill="#9A9EA6" letter-spacing="1">HOW IT WORKS</text>
   <rect x="28" y="337.0" width="424" height="52" rx="10" fill="#FAFAFB" stroke="#E2E4E7"/>
