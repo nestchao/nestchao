@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="236" viewBox="0 0 880 236" fill="none" role="img" aria-labelledby="title desc">
-  <title id="title">Redmi Pad SE 8.7 Root</title>
-  <desc id="desc">Redmi Pad SE 8.7 Root: Full root with the bootloader still locked on HyperOS 3 / Android 16, with a 14-chapter write-up.; 2 stars, 0 forks; 109 installs; 21 commits in the last 52 weeks; languages: C++ 59%, C 20%, Python 11%, Other 10%.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="863" viewBox="0 0 480 863" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Synapse Flow</title>
+  <desc id="desc">Synapse Flow: An AI study hub and code workspace: notes from PDFs, a paper solver, and an agent that syncs your repos.; 3 stars, 0 forks; How it works: PDFs and repos (notes · papers · code) → Parse (OCR · Tree-sitter AST) → Index (FAISS · code graph) → C++ agent (Gemini · tools · gRPC) → Answers, edits (Flutter · VS Code); languages: Python 33%, C++ 27%, Dart 24%, Other 16%.</desc>
   <style>
 @font-face {
   font-family: 'Space Grotesk';
@@ -14,46 +14,81 @@
 }
 .s { font-family: 'Space Grotesk', 'Segoe UI', Helvetica, Arial, sans-serif; }
 .m { font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace; }
+.fx { animation: fx 2.4s ease-in-out infinite; opacity: 0; }
+.fy { animation: fy 2.4s ease-in-out infinite; opacity: 0; }
+@keyframes fx { 0% { transform: translateX(0); opacity: 0; } 20%, 80% { opacity: 1; } 100% { transform: translateX(var(--d)); opacity: 0; } }
+@keyframes fy { 0% { transform: translateY(0); opacity: 0; } 20%, 80% { opacity: 1; } 100% { transform: translateY(var(--d)); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fx, .fy { animation: none; opacity: 0; } }
 </style>
-  <rect x=".5" y=".5" width="879" height="235" rx="15.5" fill="#FFFFFF" stroke="#E7E8EA"/>
-  <text x="40.0" y="48.0" class="m" font-size="11.5" font-weight="600" fill="#2F6FEB" letter-spacing="1">03</text>
-  <text x="66.0" y="48.0" class="m" font-size="11" font-weight="400" fill="#9A9EA6" letter-spacing="1.2">SECURITY RESEARCH · ANDROID KERNEL</text>
-  <text x="40.0" y="92.0" class="s" font-size="30" font-weight="500" fill="#111113" letter-spacing="-0.6">Redmi Pad SE 8.7 Root</text>
-  <text x="40.0" y="124.0" class="s" font-size="15" font-weight="400" fill="#5C6068">Full root with the bootloader still locked on HyperOS</text>
-  <text x="40.0" y="146.0" class="s" font-size="15" font-weight="400" fill="#5C6068">3 / Android 16, with a 14-chapter write-up.</text>
-  <text x="40.0" y="182.0" class="m" font-size="11.5" font-weight="400" fill="#9A9EA6" letter-spacing="0.2">C++ · C · Kernel · MediaTek · KernelSU</text>
-  <g transform="translate(40.0 197.1) scale(0.875)" fill="none" stroke="#111113" stroke-width="1.4"><path d="M8 1.6l1.95 3.96 4.37.64-3.16 3.08.75 4.35L8 11.58l-3.91 2.05.75-4.35L1.68 6.2l4.37-.64z" stroke-linejoin="round"/></g>
-  <text x="60.3" y="210.0" class="s" font-size="14" font-weight="600" fill="#111113">2</text>
-  <text x="73.5" y="210.0" class="s" font-size="14" font-weight="400" fill="#9A9EA6">stars</text>
-  <g transform="translate(128.4 197.1) scale(0.875)" fill="none" stroke="#111113" stroke-width="1.4"><circle cx="4.5" cy="3.5" r="1.7"/><circle cx="11.5" cy="3.5" r="1.7"/><circle cx="8" cy="12.5" r="1.7"/><path d="M4.5 5.2v1.3c0 1 .8 1.8 1.8 1.8h3.4c1 0 1.8-.8 1.8-1.8V5.2M8 8.3v2.5"/></g>
-  <text x="148.7" y="210.0" class="s" font-size="14" font-weight="600" fill="#111113">0</text>
-  <text x="161.9" y="210.0" class="s" font-size="14" font-weight="400" fill="#9A9EA6">forks</text>
-  <g transform="translate(216.8 197.1) scale(0.875)" fill="none" stroke="#111113" stroke-width="1.4"><path d="M8 2v8.2M4.6 7l3.4 3.4L11.4 7M2.5 13.5h11" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <text x="237.1" y="210.0" class="s" font-size="14" font-weight="600" fill="#111113">109</text>
-  <text x="266.8" y="210.0" class="s" font-size="14" font-weight="400" fill="#9A9EA6">installs</text>
-  <line x1="504" y1="34" x2="504" y2="202" stroke="#EEEFF1"/>
-  <text x="534.0" y="48.0" class="m" font-size="10.5" font-weight="400" fill="#9A9EA6" letter-spacing="1.2">COMMITS · 52 WEEKS</text>
-  <text x="840.0" y="48.0" class="s" font-size="13" font-weight="600" fill="#111113" text-anchor="end">21</text>
-  <line x1="534" y1="124.5" x2="840" y2="124.5" stroke="#E2E4E7"/>
-  <rect x="811.70" y="68.70" width="3.65" height="55.30" rx="1" fill="#111113"/>
-  <rect x="817.58" y="66.00" width="3.65" height="58.00" rx="1" fill="#111113"/>
-  <text x="534.0" y="142.0" class="m" font-size="9.5" font-weight="400" fill="#9A9EA6" letter-spacing="0.8">DEC 2025</text>
-  <text x="840.0" y="142.0" class="m" font-size="9.5" font-weight="400" fill="#9A9EA6" text-anchor="end" letter-spacing="0.8">NOW</text>
-  <text x="534.0" y="172.0" class="m" font-size="10.5" font-weight="400" fill="#9A9EA6" letter-spacing="1.2">LANGUAGES</text>
-  <clipPath id="lb"><rect x="534" y="182" width="306" height="6" rx="3.0"/></clipPath>
-  <g clip-path="url(#lb)"><rect x="534" y="182" width="306" height="6" fill="#F1F2F4"/>
-  <rect x="534.00" y="182" width="179.91" height="6" fill="#111113"/>
-  <rect x="713.41" y="182" width="60.48" height="6" fill="#5C6068"/>
-  <rect x="773.39" y="182" width="35.18" height="6" fill="#9A9EA6"/>
-  <rect x="808.07" y="182" width="32.43" height="6" fill="#C8CBD0"/>
+  <rect x=".5" y=".5" width="479" height="862" rx="15.5" fill="#FFFFFF" stroke="#E7E8EA"/>
+  <text x="28.0" y="46.0" class="m" font-size="13" font-weight="600" fill="#2F6FEB">03</text>
+  <text x="58.0" y="46.0" class="m" font-size="12" font-weight="400" fill="#9A9EA6" letter-spacing="0.6">AI · AGENTS · RAG</text>
+  <text x="28.0" y="94.0" class="s" font-size="32" font-weight="500" fill="#111113" letter-spacing="-0.6">Synapse Flow</text>
+  <text x="28.0" y="132.0" class="s" font-size="18.5" font-weight="400" fill="#5C6068">An AI study hub and code workspace:</text>
+  <text x="28.0" y="159.0" class="s" font-size="18.5" font-weight="400" fill="#5C6068">notes from PDFs, a paper solver, and</text>
+  <text x="28.0" y="186.0" class="s" font-size="18.5" font-weight="400" fill="#5C6068">an agent that syncs your repos.</text>
+  <text x="28.0" y="221.0" class="m" font-size="13" font-weight="400" fill="#9A9EA6">C++20 · Python · Flutter · FAISS · Tree-sitter</text>
+  <g transform="translate(28.0 241.4) scale(1.062)" fill="none" stroke="#111113" stroke-width="1.4"><path d="M8 1.6l1.95 3.96 4.37.64-3.16 3.08.75 4.35L8 11.58l-3.91 2.05.75-4.35L1.68 6.2l4.37-.64z" stroke-linejoin="round"/></g>
+  <text x="52.6" y="257.0" class="s" font-size="17" font-weight="600" fill="#111113">3</text>
+  <text x="67.6" y="257.0" class="s" font-size="17" font-weight="400" fill="#9A9EA6">stars</text>
+  <g transform="translate(134.3 241.4) scale(1.062)" fill="none" stroke="#111113" stroke-width="1.4"><circle cx="4.5" cy="3.5" r="1.7"/><circle cx="11.5" cy="3.5" r="1.7"/><circle cx="8" cy="12.5" r="1.7"/><path d="M4.5 5.2v1.3c0 1 .8 1.8 1.8 1.8h3.4c1 0 1.8-.8 1.8-1.8V5.2M8 8.3v2.5"/></g>
+  <text x="158.9" y="257.0" class="s" font-size="17" font-weight="600" fill="#111113">0</text>
+  <text x="173.9" y="257.0" class="s" font-size="17" font-weight="400" fill="#9A9EA6">forks</text>
+  <line x1="28" y1="285" x2="452" y2="285" stroke="#EEEFF1"/>
+  <text x="28.0" y="319.0" class="m" font-size="12" font-weight="400" fill="#9A9EA6" letter-spacing="1">HOW IT WORKS</text>
+  <rect x="28" y="337.0" width="424" height="52" rx="10" fill="#FAFAFB" stroke="#E2E4E7"/>
+  <text x="46.0" y="369.0" class="m" font-size="13" font-weight="600" fill="#2F6FEB">1</text>
+  <text x="72.0" y="369.5" class="s" font-size="18" font-weight="500" fill="#111113">PDFs and repos</text>
+  <text x="434.0" y="368.0" class="m" font-size="13" font-weight="400" fill="#9A9EA6" text-anchor="end">notes · papers · code</text>
+  <line x1="54" y1="393.0" x2="54" y2="406.0" stroke="#C8CBD0" stroke-width="1.2"/>
+  <path d="M50.5 403.0L54 407.0L57.5 403.0" stroke="#C8CBD0" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="fy" style="--d:10px;animation-delay:0.0s" cx="54" cy="394.0" r="2.6" fill="#2F6FEB"/>
+  <rect x="28" y="411.0" width="424" height="52" rx="10" fill="#FAFAFB" stroke="#E2E4E7"/>
+  <text x="46.0" y="443.0" class="m" font-size="13" font-weight="600" fill="#2F6FEB">2</text>
+  <text x="72.0" y="443.5" class="s" font-size="18" font-weight="500" fill="#111113">Parse</text>
+  <text x="434.0" y="442.0" class="m" font-size="13" font-weight="400" fill="#9A9EA6" text-anchor="end">OCR · Tree-sitter AST</text>
+  <line x1="54" y1="467.0" x2="54" y2="480.0" stroke="#C8CBD0" stroke-width="1.2"/>
+  <path d="M50.5 477.0L54 481.0L57.5 477.0" stroke="#C8CBD0" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="fy" style="--d:10px;animation-delay:0.6s" cx="54" cy="468.0" r="2.6" fill="#2F6FEB"/>
+  <rect x="28" y="485.0" width="424" height="52" rx="10" fill="#FAFAFB" stroke="#E2E4E7"/>
+  <text x="46.0" y="517.0" class="m" font-size="13" font-weight="600" fill="#2F6FEB">3</text>
+  <text x="72.0" y="517.5" class="s" font-size="18" font-weight="500" fill="#111113">Index</text>
+  <text x="434.0" y="516.0" class="m" font-size="13" font-weight="400" fill="#9A9EA6" text-anchor="end">FAISS · code graph</text>
+  <line x1="54" y1="541.0" x2="54" y2="554.0" stroke="#C8CBD0" stroke-width="1.2"/>
+  <path d="M50.5 551.0L54 555.0L57.5 551.0" stroke="#C8CBD0" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="fy" style="--d:10px;animation-delay:1.2s" cx="54" cy="542.0" r="2.6" fill="#2F6FEB"/>
+  <rect x="28" y="559.0" width="424" height="52" rx="10" fill="#FAFAFB" stroke="#E2E4E7"/>
+  <text x="46.0" y="591.0" class="m" font-size="13" font-weight="600" fill="#2F6FEB">4</text>
+  <text x="72.0" y="591.5" class="s" font-size="18" font-weight="500" fill="#111113">C++ agent</text>
+  <text x="434.0" y="590.0" class="m" font-size="13" font-weight="400" fill="#9A9EA6" text-anchor="end">Gemini · tools · gRPC</text>
+  <line x1="54" y1="615.0" x2="54" y2="628.0" stroke="#C8CBD0" stroke-width="1.2"/>
+  <path d="M50.5 625.0L54 629.0L57.5 625.0" stroke="#C8CBD0" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="fy" style="--d:10px;animation-delay:1.8s" cx="54" cy="616.0" r="2.6" fill="#2F6FEB"/>
+  <rect x="28" y="633.0" width="424" height="52" rx="10" fill="#111113" stroke="#111113"/>
+  <text x="46.0" y="665.0" class="m" font-size="13" font-weight="600" fill="#FFFFFF">5</text>
+  <text x="72.0" y="665.5" class="s" font-size="18" font-weight="500" fill="#FFFFFF">Answers, edits</text>
+  <text x="434.0" y="664.0" class="m" font-size="13" font-weight="400" fill="#9A9EA6" text-anchor="end">Flutter · VS Code</text>
+  <text x="28.0" y="715.0" class="s" font-size="14.5" font-weight="400" fill="#9A9EA6">Flask backend · C++20 agent engine over gRPC</text>
+  <text x="28.0" y="737.0" class="s" font-size="14.5" font-weight="400" fill="#9A9EA6">· Flutter app · VS Code extension</text>
+  <line x1="28" y1="759" x2="452" y2="759" stroke="#EEEFF1"/>
+  <text x="28.0" y="793.0" class="m" font-size="12" font-weight="400" fill="#9A9EA6" letter-spacing="1">LANGUAGES</text>
+  <clipPath id="lb"><rect x="28" y="805" width="424" height="7" rx="3.5"/></clipPath>
+  <g clip-path="url(#lb)"><rect x="28" y="805" width="424" height="7" fill="#F1F2F4"/>
+  <rect x="28.00" y="805" width="142.11" height="7" fill="#111113"/>
+  <rect x="169.61" y="805" width="114.43" height="7" fill="#5C6068"/>
+  <rect x="283.54" y="805" width="100.75" height="7" fill="#9A9EA6"/>
+  <rect x="383.79" y="805" width="68.71" height="7" fill="#C8CBD0"/>
   </g>
-  <rect x="534.0" y="203.8" width="7.2" height="7.2" rx="1.5" fill="#111113"/>
-  <text x="545.4" y="212.0" class="s" font-size="12" font-weight="400" fill="#5C6068">C++</text>
-  <text x="576.7" y="212.0" class="m" font-size="11.040000000000001" font-weight="400" fill="#9A9EA6">59%</text>
-  <rect x="616.3" y="203.8" width="7.2" height="7.2" rx="1.5" fill="#5C6068"/>
-  <text x="627.7" y="212.0" class="s" font-size="12" font-weight="400" fill="#5C6068">C</text>
-  <text x="645.5" y="212.0" class="m" font-size="11.040000000000001" font-weight="400" fill="#9A9EA6">20%</text>
-  <rect x="685.1" y="203.8" width="7.2" height="7.2" rx="1.5" fill="#9A9EA6"/>
-  <text x="696.5" y="212.0" class="s" font-size="12" font-weight="400" fill="#5C6068">Python</text>
-  <text x="743.4" y="212.0" class="m" font-size="11.040000000000001" font-weight="400" fill="#9A9EA6">11%</text>
+  <rect x="28.0" y="827.5" width="8.4" height="8.4" rx="1.5" fill="#111113"/>
+  <text x="41.3" y="837.0" class="s" font-size="14" font-weight="400" fill="#5C6068">Python</text>
+  <text x="94.7" y="837.0" class="m" font-size="12.88" font-weight="400" fill="#9A9EA6">33%</text>
+  <rect x="140.9" y="827.5" width="8.4" height="8.4" rx="1.5" fill="#5C6068"/>
+  <text x="154.2" y="837.0" class="s" font-size="14" font-weight="400" fill="#5C6068">C++</text>
+  <text x="189.3" y="837.0" class="m" font-size="12.88" font-weight="400" fill="#9A9EA6">27%</text>
+  <rect x="235.5" y="827.5" width="8.4" height="8.4" rx="1.5" fill="#9A9EA6"/>
+  <text x="248.8" y="837.0" class="s" font-size="14" font-weight="400" fill="#5C6068">Dart</text>
+  <text x="285.1" y="837.0" class="m" font-size="12.88" font-weight="400" fill="#9A9EA6">24%</text>
+  <rect x="331.3" y="827.5" width="8.4" height="8.4" rx="1.5" fill="#C8CBD0"/>
+  <text x="344.6" y="837.0" class="s" font-size="14" font-weight="400" fill="#5C6068">Other</text>
+  <text x="388.7" y="837.0" class="m" font-size="12.88" font-weight="400" fill="#9A9EA6">16%</text>
 </svg>

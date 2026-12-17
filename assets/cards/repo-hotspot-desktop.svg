@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="236" viewBox="0 0 880 236" fill="none" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="404" viewBox="0 0 880 404" fill="none" role="img" aria-labelledby="title desc">
   <title id="title">Hotspot Bypass VPN</title>
-  <desc id="desc">Hotspot Bypass VPN: Share your phone's mobile data with Windows and Android over Wi-Fi Direct. No root, low latency.; 60 stars, 4 forks; 5,643 installs; 86 commits in the last 52 weeks; languages: Kotlin 29%, TypeScript 26%, Python 23%, Other 22%.</desc>
+  <desc id="desc">Hotspot Bypass VPN: Share your phone's mobile data with Windows and Android over Wi-Fi Direct. No root, low latency.; 60 stars, 4 forks; 5,643 installs; How it works: Host phone (mobile data) → Wi-Fi Direct (2.4 / 5 GHz group) → SOCKS5 proxy (runs on the phone) → tun2socks (Wintun VPN tunnel) → Laptops, phones (all traffic shared); languages: Kotlin 29%, TypeScript 26%, Python 23%, Other 22%.</desc>
   <style>
 @font-face {
   font-family: 'Space Grotesk';
@@ -14,13 +14,18 @@
 }
 .s { font-family: 'Space Grotesk', 'Segoe UI', Helvetica, Arial, sans-serif; }
 .m { font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace; }
+.fx { animation: fx 2.4s ease-in-out infinite; opacity: 0; }
+.fy { animation: fy 2.4s ease-in-out infinite; opacity: 0; }
+@keyframes fx { 0% { transform: translateX(0); opacity: 0; } 20%, 80% { opacity: 1; } 100% { transform: translateX(var(--d)); opacity: 0; } }
+@keyframes fy { 0% { transform: translateY(0); opacity: 0; } 20%, 80% { opacity: 1; } 100% { transform: translateY(var(--d)); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fx, .fy { animation: none; opacity: 0; } }
 </style>
-  <rect x=".5" y=".5" width="879" height="235" rx="15.5" fill="#FFFFFF" stroke="#E7E8EA"/>
+  <rect x=".5" y=".5" width="879" height="403" rx="15.5" fill="#FFFFFF" stroke="#E7E8EA"/>
   <text x="40.0" y="48.0" class="m" font-size="11.5" font-weight="600" fill="#2F6FEB" letter-spacing="1">01</text>
   <text x="66.0" y="48.0" class="m" font-size="11" font-weight="400" fill="#9A9EA6" letter-spacing="1.2">ANDROID · WINDOWS · NETWORKING</text>
   <text x="40.0" y="92.0" class="s" font-size="30" font-weight="500" fill="#111113" letter-spacing="-0.6">Hotspot Bypass VPN</text>
-  <text x="40.0" y="124.0" class="s" font-size="15" font-weight="400" fill="#5C6068">Share your phone's mobile data with Windows and</text>
-  <text x="40.0" y="146.0" class="s" font-size="15" font-weight="400" fill="#5C6068">Android over Wi-Fi Direct. No root, low latency.</text>
+  <text x="40.0" y="124.0" class="s" font-size="15" font-weight="400" fill="#5C6068">Share your phone's mobile data with Windows and Android over</text>
+  <text x="40.0" y="146.0" class="s" font-size="15" font-weight="400" fill="#5C6068">Wi-Fi Direct. No root, low latency.</text>
   <text x="40.0" y="182.0" class="m" font-size="11.5" font-weight="400" fill="#9A9EA6" letter-spacing="0.2">Kotlin · Python · SOCKS5 · tun2socks · Wintun</text>
   <g transform="translate(40.0 197.1) scale(0.875)" fill="none" stroke="#111113" stroke-width="1.4"><path d="M8 1.6l1.95 3.96 4.37.64-3.16 3.08.75 4.35L8 11.58l-3.91 2.05.75-4.35L1.68 6.2l4.37-.64z" stroke-linejoin="round"/></g>
   <text x="60.3" y="210.0" class="s" font-size="14" font-weight="600" fill="#111113">60</text>
@@ -31,41 +36,52 @@
   <g transform="translate(225.1 197.1) scale(0.875)" fill="none" stroke="#111113" stroke-width="1.4"><path d="M8 2v8.2M4.6 7l3.4 3.4L11.4 7M2.5 13.5h11" stroke-linecap="round" stroke-linejoin="round"/></g>
   <text x="245.4" y="210.0" class="s" font-size="14" font-weight="600" fill="#111113">5,643</text>
   <text x="288.0" y="210.0" class="s" font-size="14" font-weight="400" fill="#9A9EA6">installs</text>
-  <line x1="504" y1="34" x2="504" y2="202" stroke="#EEEFF1"/>
-  <text x="534.0" y="48.0" class="m" font-size="10.5" font-weight="400" fill="#9A9EA6" letter-spacing="1.2">COMMITS · 52 WEEKS</text>
-  <text x="840.0" y="48.0" class="s" font-size="13" font-weight="600" fill="#111113" text-anchor="end">86</text>
-  <line x1="534" y1="124.5" x2="840" y2="124.5" stroke="#E2E4E7"/>
-  <rect x="570.43" y="109.27" width="3.65" height="14.73" rx="1" fill="#111113"/>
-  <rect x="576.31" y="92.75" width="3.65" height="31.25" rx="1" fill="#111113"/>
-  <rect x="582.20" y="92.75" width="3.65" height="31.25" rx="1" fill="#111113"/>
-  <rect x="593.96" y="91.06" width="3.65" height="32.94" rx="1" fill="#111113"/>
-  <rect x="641.04" y="109.27" width="3.65" height="14.73" rx="1" fill="#111113"/>
-  <rect x="670.46" y="94.54" width="3.65" height="29.46" rx="1" fill="#111113"/>
-  <rect x="676.35" y="98.48" width="3.65" height="25.52" rx="1" fill="#111113"/>
-  <rect x="711.66" y="113.58" width="3.65" height="10.42" rx="1" fill="#111113"/>
-  <rect x="752.85" y="113.58" width="3.65" height="10.42" rx="1" fill="#111113"/>
-  <rect x="758.73" y="113.58" width="3.65" height="10.42" rx="1" fill="#111113"/>
-  <rect x="776.39" y="113.58" width="3.65" height="10.42" rx="1" fill="#111113"/>
-  <rect x="799.93" y="105.96" width="3.65" height="18.04" rx="1" fill="#111113"/>
-  <rect x="823.46" y="109.27" width="3.65" height="14.73" rx="1" fill="#111113"/>
-  <rect x="829.35" y="66.00" width="3.65" height="58.00" rx="1" fill="#111113"/>
-  <text x="534.0" y="142.0" class="m" font-size="9.5" font-weight="400" fill="#9A9EA6" letter-spacing="0.8">DEC 2025</text>
-  <text x="840.0" y="142.0" class="m" font-size="9.5" font-weight="400" fill="#9A9EA6" text-anchor="end" letter-spacing="0.8">NOW</text>
-  <text x="534.0" y="172.0" class="m" font-size="10.5" font-weight="400" fill="#9A9EA6" letter-spacing="1.2">LANGUAGES</text>
-  <clipPath id="lb"><rect x="534" y="182" width="306" height="6" rx="3.0"/></clipPath>
-  <g clip-path="url(#lb)"><rect x="534" y="182" width="306" height="6" fill="#F1F2F4"/>
-  <rect x="534.00" y="182" width="88.24" height="6" fill="#111113"/>
-  <rect x="621.74" y="182" width="81.01" height="6" fill="#5C6068"/>
-  <rect x="702.25" y="182" width="72.19" height="6" fill="#9A9EA6"/>
-  <rect x="773.94" y="182" width="66.56" height="6" fill="#C8CBD0"/>
-  </g>
-  <rect x="534.0" y="203.8" width="7.2" height="7.2" rx="1.5" fill="#111113"/>
-  <text x="545.4" y="212.0" class="s" font-size="12" font-weight="400" fill="#5C6068">Kotlin</text>
-  <text x="586.5" y="212.0" class="m" font-size="11.040000000000001" font-weight="400" fill="#9A9EA6">29%</text>
-  <rect x="626.1" y="203.8" width="7.2" height="7.2" rx="1.5" fill="#5C6068"/>
-  <text x="637.5" y="212.0" class="s" font-size="12" font-weight="400" fill="#5C6068">TypeScript</text>
-  <text x="707.0" y="212.0" class="m" font-size="11.040000000000001" font-weight="400" fill="#9A9EA6">26%</text>
-  <rect x="746.6" y="203.8" width="7.2" height="7.2" rx="1.5" fill="#9A9EA6"/>
-  <text x="758.0" y="212.0" class="s" font-size="12" font-weight="400" fill="#5C6068">Python</text>
-  <text x="804.8" y="212.0" class="m" font-size="11.040000000000001" font-weight="400" fill="#9A9EA6">23%</text>
+  <line x1="540" y1="34" x2="540" y2="214" stroke="#EEEFF1"/>
+  <text x="572.0" y="48.0" class="m" font-size="10.5" font-weight="400" fill="#9A9EA6" letter-spacing="1.2">LANGUAGES</text>
+  <text x="572.0" y="80.0" class="s" font-size="13" font-weight="400" fill="#111113">Kotlin</text>
+  <text x="840.0" y="80.0" class="m" font-size="11.44" font-weight="400" fill="#9A9EA6" text-anchor="end">29%</text>
+  <rect x="572" y="87" width="268" height="3" rx="1.5" fill="#F1F2F4"/>
+  <rect x="572" y="87" width="76.8" height="3" rx="1.5" fill="#111113"/>
+  <text x="572.0" y="116.0" class="s" font-size="13" font-weight="400" fill="#5C6068">TypeScript</text>
+  <text x="840.0" y="116.0" class="m" font-size="11.44" font-weight="400" fill="#9A9EA6" text-anchor="end">26%</text>
+  <rect x="572" y="123" width="268" height="3" rx="1.5" fill="#F1F2F4"/>
+  <rect x="572" y="123" width="70.5" height="3" rx="1.5" fill="#5C6068"/>
+  <text x="572.0" y="152.0" class="s" font-size="13" font-weight="400" fill="#5C6068">Python</text>
+  <text x="840.0" y="152.0" class="m" font-size="11.44" font-weight="400" fill="#9A9EA6" text-anchor="end">23%</text>
+  <rect x="572" y="159" width="268" height="3" rx="1.5" fill="#F1F2F4"/>
+  <rect x="572" y="159" width="62.8" height="3" rx="1.5" fill="#9A9EA6"/>
+  <text x="572.0" y="188.0" class="s" font-size="13" font-weight="400" fill="#5C6068">Other</text>
+  <text x="840.0" y="188.0" class="m" font-size="11.44" font-weight="400" fill="#9A9EA6" text-anchor="end">22%</text>
+  <rect x="572" y="195" width="268" height="3" rx="1.5" fill="#F1F2F4"/>
+  <rect x="572" y="195" width="57.9" height="3" rx="1.5" fill="#C8CBD0"/>
+  <line x1="40" y1="238" x2="840" y2="238" stroke="#EEEFF1"/>
+  <text x="40.0" y="270.0" class="m" font-size="10.5" font-weight="400" fill="#9A9EA6" letter-spacing="1.3">HOW IT WORKS</text>
+  <rect x="40.0" y="290" width="136.0" height="64" rx="10" fill="#FAFAFB" stroke="#E2E4E7"/>
+  <text x="108.0" y="320.0" class="s" font-size="14" font-weight="500" fill="#111113" text-anchor="middle">Host phone</text>
+  <text x="108.0" y="338.0" class="m" font-size="10" font-weight="400" fill="#9A9EA6" text-anchor="middle">mobile data</text>
+  <line x1="181.0" y1="322.0" x2="200.0" y2="322.0" stroke="#C8CBD0" stroke-width="1.2"/>
+  <path d="M197.0 318.5L201.0 322.0L197.0 325.5" stroke="#C8CBD0" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="fx" style="--d:14px;animation-delay:0.0s" cx="182.0" cy="322.0" r="2.6" fill="#2F6FEB"/>
+  <rect x="206.0" y="290" width="136.0" height="64" rx="10" fill="#FAFAFB" stroke="#E2E4E7"/>
+  <text x="274.0" y="320.0" class="s" font-size="14" font-weight="500" fill="#111113" text-anchor="middle">Wi-Fi Direct</text>
+  <text x="274.0" y="338.0" class="m" font-size="10" font-weight="400" fill="#9A9EA6" text-anchor="middle">2.4 / 5 GHz group</text>
+  <line x1="347.0" y1="322.0" x2="366.0" y2="322.0" stroke="#C8CBD0" stroke-width="1.2"/>
+  <path d="M363.0 318.5L367.0 322.0L363.0 325.5" stroke="#C8CBD0" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="fx" style="--d:14px;animation-delay:0.6s" cx="348.0" cy="322.0" r="2.6" fill="#2F6FEB"/>
+  <rect x="372.0" y="290" width="136.0" height="64" rx="10" fill="#FAFAFB" stroke="#E2E4E7"/>
+  <text x="440.0" y="320.0" class="s" font-size="14" font-weight="500" fill="#111113" text-anchor="middle">SOCKS5 proxy</text>
+  <text x="440.0" y="338.0" class="m" font-size="10" font-weight="400" fill="#9A9EA6" text-anchor="middle">runs on the phone</text>
+  <line x1="513.0" y1="322.0" x2="532.0" y2="322.0" stroke="#C8CBD0" stroke-width="1.2"/>
+  <path d="M529.0 318.5L533.0 322.0L529.0 325.5" stroke="#C8CBD0" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="fx" style="--d:14px;animation-delay:1.2s" cx="514.0" cy="322.0" r="2.6" fill="#2F6FEB"/>
+  <rect x="538.0" y="290" width="136.0" height="64" rx="10" fill="#FAFAFB" stroke="#E2E4E7"/>
+  <text x="606.0" y="320.0" class="s" font-size="14" font-weight="500" fill="#111113" text-anchor="middle">tun2socks</text>
+  <text x="606.0" y="338.0" class="m" font-size="10" font-weight="400" fill="#9A9EA6" text-anchor="middle">Wintun VPN tunnel</text>
+  <line x1="679.0" y1="322.0" x2="698.0" y2="322.0" stroke="#C8CBD0" stroke-width="1.2"/>
+  <path d="M695.0 318.5L699.0 322.0L695.0 325.5" stroke="#C8CBD0" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="fx" style="--d:14px;animation-delay:1.8s" cx="680.0" cy="322.0" r="2.6" fill="#2F6FEB"/>
+  <rect x="704.0" y="290" width="136.0" height="64" rx="10" fill="#111113" stroke="#111113"/>
+  <text x="772.0" y="320.0" class="s" font-size="14" font-weight="500" fill="#FFFFFF" text-anchor="middle">Laptops, phones</text>
+  <text x="772.0" y="338.0" class="m" font-size="10" font-weight="400" fill="#9A9EA6" text-anchor="middle">all traffic shared</text>
+  <text x="40.0" y="384.0" class="s" font-size="12" font-weight="400" fill="#9A9EA6">No root · many clients at once · Windows client with a one-click GUI</text>
 </svg>

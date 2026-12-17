@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="523" viewBox="0 0 480 523" fill="none" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="863" viewBox="0 0 480 863" fill="none" role="img" aria-labelledby="title desc">
   <title id="title">Code Context Aggregator</title>
-  <desc id="desc">Code Context Aggregator: Pick files from a visual tree and pack the right code context for LLMs, split by token budget.; 3 stars, 0 forks; 2 installs; 1 commits in the last 52 weeks; languages: HTML 70%, JavaScript 30%.</desc>
+  <desc id="desc">Code Context Aggregator: Pick files from a visual tree and pack the right code context for LLMs, split by token budget.; 3 stars, 0 forks; 2 installs; How it works: Project folder (any codebase) → File tree (pick · auto-detect) → tiktoken (count tokens) → Split (by token budget) → LLM context (+ structure.txt); languages: HTML 70%, JavaScript 30%.</desc>
   <style>
 @font-face {
   font-family: 'Space Grotesk';
@@ -14,8 +14,13 @@
 }
 .s { font-family: 'Space Grotesk', 'Segoe UI', Helvetica, Arial, sans-serif; }
 .m { font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace; }
+.fx { animation: fx 2.4s ease-in-out infinite; opacity: 0; }
+.fy { animation: fy 2.4s ease-in-out infinite; opacity: 0; }
+@keyframes fx { 0% { transform: translateX(0); opacity: 0; } 20%, 80% { opacity: 1; } 100% { transform: translateX(var(--d)); opacity: 0; } }
+@keyframes fy { 0% { transform: translateY(0); opacity: 0; } 20%, 80% { opacity: 1; } 100% { transform: translateY(var(--d)); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fx, .fy { animation: none; opacity: 0; } }
 </style>
-  <rect x=".5" y=".5" width="479" height="522" rx="15.5" fill="#FFFFFF" stroke="#E7E8EA"/>
+  <rect x=".5" y=".5" width="479" height="862" rx="15.5" fill="#FFFFFF" stroke="#E7E8EA"/>
   <text x="28.0" y="46.0" class="m" font-size="13" font-weight="600" fill="#2F6FEB">04</text>
   <text x="58.0" y="46.0" class="m" font-size="12" font-weight="400" fill="#9A9EA6" letter-spacing="0.6">DEVELOPER TOOLS · LLM</text>
   <text x="28.0" y="94.0" class="s" font-size="32" font-weight="500" fill="#111113" letter-spacing="-0.6">Code Context Aggregator</text>
@@ -33,22 +38,52 @@
   <text x="265.2" y="257.0" class="s" font-size="17" font-weight="600" fill="#111113">2</text>
   <text x="280.2" y="257.0" class="s" font-size="17" font-weight="400" fill="#9A9EA6">installs</text>
   <line x1="28" y1="285" x2="452" y2="285" stroke="#EEEFF1"/>
-  <text x="28.0" y="319.0" class="m" font-size="12" font-weight="400" fill="#9A9EA6" letter-spacing="1">COMMITS · 52 WEEKS</text>
-  <text x="452.0" y="319.0" class="s" font-size="15" font-weight="600" fill="#111113" text-anchor="end">1</text>
-  <line x1="28" y1="397.5" x2="452" y2="397.5" stroke="#E2E4E7"/>
-  <rect x="184.47" y="375.08" width="5.06" height="21.92" rx="1" fill="#111113"/>
-  <text x="28.0" y="417.0" class="m" font-size="11" font-weight="400" fill="#9A9EA6">DEC 2025</text>
-  <text x="452.0" y="417.0" class="m" font-size="11" font-weight="400" fill="#9A9EA6" text-anchor="end">NOW</text>
-  <text x="28.0" y="453.0" class="m" font-size="12" font-weight="400" fill="#9A9EA6" letter-spacing="1">LANGUAGES</text>
-  <clipPath id="lb"><rect x="28" y="465" width="424" height="7" rx="3.5"/></clipPath>
-  <g clip-path="url(#lb)"><rect x="28" y="465" width="424" height="7" fill="#F1F2F4"/>
-  <rect x="28.00" y="465" width="298.29" height="7" fill="#111113"/>
-  <rect x="325.79" y="465" width="125.94" height="7" fill="#5C6068"/>
+  <text x="28.0" y="319.0" class="m" font-size="12" font-weight="400" fill="#9A9EA6" letter-spacing="1">HOW IT WORKS</text>
+  <rect x="28" y="337.0" width="424" height="52" rx="10" fill="#FAFAFB" stroke="#E2E4E7"/>
+  <text x="46.0" y="369.0" class="m" font-size="13" font-weight="600" fill="#2F6FEB">1</text>
+  <text x="72.0" y="369.5" class="s" font-size="18" font-weight="500" fill="#111113">Project folder</text>
+  <text x="434.0" y="368.0" class="m" font-size="13" font-weight="400" fill="#9A9EA6" text-anchor="end">any codebase</text>
+  <line x1="54" y1="393.0" x2="54" y2="406.0" stroke="#C8CBD0" stroke-width="1.2"/>
+  <path d="M50.5 403.0L54 407.0L57.5 403.0" stroke="#C8CBD0" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="fy" style="--d:10px;animation-delay:0.0s" cx="54" cy="394.0" r="2.6" fill="#2F6FEB"/>
+  <rect x="28" y="411.0" width="424" height="52" rx="10" fill="#FAFAFB" stroke="#E2E4E7"/>
+  <text x="46.0" y="443.0" class="m" font-size="13" font-weight="600" fill="#2F6FEB">2</text>
+  <text x="72.0" y="443.5" class="s" font-size="18" font-weight="500" fill="#111113">File tree</text>
+  <text x="434.0" y="442.0" class="m" font-size="13" font-weight="400" fill="#9A9EA6" text-anchor="end">pick · auto-detect</text>
+  <line x1="54" y1="467.0" x2="54" y2="480.0" stroke="#C8CBD0" stroke-width="1.2"/>
+  <path d="M50.5 477.0L54 481.0L57.5 477.0" stroke="#C8CBD0" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="fy" style="--d:10px;animation-delay:0.6s" cx="54" cy="468.0" r="2.6" fill="#2F6FEB"/>
+  <rect x="28" y="485.0" width="424" height="52" rx="10" fill="#FAFAFB" stroke="#E2E4E7"/>
+  <text x="46.0" y="517.0" class="m" font-size="13" font-weight="600" fill="#2F6FEB">3</text>
+  <text x="72.0" y="517.5" class="s" font-size="18" font-weight="500" fill="#111113">tiktoken</text>
+  <text x="434.0" y="516.0" class="m" font-size="13" font-weight="400" fill="#9A9EA6" text-anchor="end">count tokens</text>
+  <line x1="54" y1="541.0" x2="54" y2="554.0" stroke="#C8CBD0" stroke-width="1.2"/>
+  <path d="M50.5 551.0L54 555.0L57.5 551.0" stroke="#C8CBD0" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="fy" style="--d:10px;animation-delay:1.2s" cx="54" cy="542.0" r="2.6" fill="#2F6FEB"/>
+  <rect x="28" y="559.0" width="424" height="52" rx="10" fill="#FAFAFB" stroke="#E2E4E7"/>
+  <text x="46.0" y="591.0" class="m" font-size="13" font-weight="600" fill="#2F6FEB">4</text>
+  <text x="72.0" y="591.5" class="s" font-size="18" font-weight="500" fill="#111113">Split</text>
+  <text x="434.0" y="590.0" class="m" font-size="13" font-weight="400" fill="#9A9EA6" text-anchor="end">by token budget</text>
+  <line x1="54" y1="615.0" x2="54" y2="628.0" stroke="#C8CBD0" stroke-width="1.2"/>
+  <path d="M50.5 625.0L54 629.0L57.5 625.0" stroke="#C8CBD0" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="fy" style="--d:10px;animation-delay:1.8s" cx="54" cy="616.0" r="2.6" fill="#2F6FEB"/>
+  <rect x="28" y="633.0" width="424" height="52" rx="10" fill="#111113" stroke="#111113"/>
+  <text x="46.0" y="665.0" class="m" font-size="13" font-weight="600" fill="#FFFFFF">5</text>
+  <text x="72.0" y="665.5" class="s" font-size="18" font-weight="500" fill="#FFFFFF">LLM context</text>
+  <text x="434.0" y="664.0" class="m" font-size="13" font-weight="400" fill="#9A9EA6" text-anchor="end">+ structure.txt</text>
+  <text x="28.0" y="715.0" class="s" font-size="14.5" font-weight="400" fill="#9A9EA6">Node.js + Express · saved project profiles ·</text>
+  <text x="28.0" y="737.0" class="s" font-size="14.5" font-weight="400" fill="#9A9EA6">ships as a single Windows .exe</text>
+  <line x1="28" y1="759" x2="452" y2="759" stroke="#EEEFF1"/>
+  <text x="28.0" y="793.0" class="m" font-size="12" font-weight="400" fill="#9A9EA6" letter-spacing="1">LANGUAGES</text>
+  <clipPath id="lb"><rect x="28" y="805" width="424" height="7" rx="3.5"/></clipPath>
+  <g clip-path="url(#lb)"><rect x="28" y="805" width="424" height="7" fill="#F1F2F4"/>
+  <rect x="28.00" y="805" width="298.29" height="7" fill="#111113"/>
+  <rect x="325.79" y="805" width="125.94" height="7" fill="#5C6068"/>
   </g>
-  <rect x="28.0" y="487.5" width="8.4" height="8.4" rx="1.5" fill="#111113"/>
-  <text x="41.3" y="497.0" class="s" font-size="14" font-weight="400" fill="#5C6068">HTML</text>
-  <text x="89.3" y="497.0" class="m" font-size="12.88" font-weight="400" fill="#9A9EA6">70%</text>
-  <rect x="135.5" y="487.5" width="8.4" height="8.4" rx="1.5" fill="#5C6068"/>
-  <text x="148.8" y="497.0" class="s" font-size="14" font-weight="400" fill="#5C6068">JavaScript</text>
-  <text x="228.5" y="497.0" class="m" font-size="12.88" font-weight="400" fill="#9A9EA6">30%</text>
+  <rect x="28.0" y="827.5" width="8.4" height="8.4" rx="1.5" fill="#111113"/>
+  <text x="41.3" y="837.0" class="s" font-size="14" font-weight="400" fill="#5C6068">HTML</text>
+  <text x="89.3" y="837.0" class="m" font-size="12.88" font-weight="400" fill="#9A9EA6">70%</text>
+  <rect x="135.5" y="827.5" width="8.4" height="8.4" rx="1.5" fill="#5C6068"/>
+  <text x="148.8" y="837.0" class="s" font-size="14" font-weight="400" fill="#5C6068">JavaScript</text>
+  <text x="228.5" y="837.0" class="m" font-size="12.88" font-weight="400" fill="#9A9EA6">30%</text>
 </svg>

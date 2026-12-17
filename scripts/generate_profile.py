@@ -4,7 +4,7 @@
 Two steps, both standard-library only:
 
 1. fetch   - pulls live numbers from the GitHub REST API (stars, release
-             downloads, commit activity, languages) and the profile view
+             downloads, languages) and the profile view
              counter, then caches them in assets/data/profile.json. Anything
              that fails to load keeps its last known value.
 2. render  - draws desktop + mobile SVG cards into assets/cards/.
@@ -26,7 +26,6 @@ import re
 import shutil
 import subprocess
 import sys
-import time
 import urllib.error
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
@@ -48,6 +47,8 @@ NAME = "Nest Chao"
 TAGLINE = "I build local-first AI tools, vision pipelines and apps for Android & Windows."
 FOCUS = ["AI SYSTEMS", "COMPUTER VISION", "ANDROID", "WINDOWS", "AUTOMATION"]
 
+# Each featured project gets a card. "flow" is the "How it works" diagram:
+# up to five (title, detail) steps, left to right; the last one is the result.
 FEATURED = [
     {
         "repo": "Hotspot-Bypass-VPN-Unlimited-Hotspot",
@@ -56,6 +57,14 @@ FEATURED = [
         "category": "ANDROID · WINDOWS · NETWORKING",
         "description": "Share your phone's mobile data with Windows and Android over Wi-Fi Direct. No root, low latency.",
         "tags": ["Kotlin", "Python", "SOCKS5", "tun2socks", "Wintun"],
+        "flow": [
+            ("Host phone", "mobile data"),
+            ("Wi-Fi Direct", "2.4 / 5 GHz group"),
+            ("SOCKS5 proxy", "runs on the phone"),
+            ("tun2socks", "Wintun VPN tunnel"),
+            ("Laptops, phones", "all traffic shared"),
+        ],
+        "note": "No root · many clients at once · Windows client with a one-click GUI",
     },
     {
         "repo": "SonicBrief",
@@ -64,14 +73,30 @@ FEATURED = [
         "category": "AI · ANDROID · WINDOWS · MCP",
         "description": "Video and audio to timestamped transcripts and clean summaries. Local Whisper, no accounts, no uploads.",
         "tags": ["Kotlin", "Tauri", "faster-whisper", "MCP", "Chrome"],
+        "flow": [
+            ("Link or file", "YouTube · Bilibili · MP4"),
+            ("yt-dlp + FFmpeg", "fetch, extract audio"),
+            ("faster-whisper", "on device · CUDA/CPU"),
+            ("Transcript", "timestamped · SRT"),
+            ("Summary", "Gemini, optional"),
+        ],
+        "note": "One engine, four ways in: Windows app · Android app · Chrome extension · MCP server",
     },
     {
-        "repo": "redmi-pad-se-87-root",
-        "slug": "redmi-root",
-        "title": "Redmi Pad SE 8.7 Root",
-        "category": "SECURITY RESEARCH · ANDROID KERNEL",
-        "description": "Full root with the bootloader still locked on HyperOS 3 / Android 16, with a 14-chapter write-up.",
-        "tags": ["C++", "C", "Kernel", "MediaTek", "KernelSU"],
+        "repo": "Synapse-Flow",
+        "slug": "synapse-flow",
+        "title": "Synapse Flow",
+        "category": "AI · AGENTS · RAG",
+        "description": "An AI study hub and code workspace: notes from PDFs, a paper solver, and an agent that syncs your repos.",
+        "tags": ["C++20", "Python", "Flutter", "FAISS", "Tree-sitter"],
+        "flow": [
+            ("PDFs and repos", "notes · papers · code"),
+            ("Parse", "OCR · Tree-sitter AST"),
+            ("Index", "FAISS · code graph"),
+            ("C++ agent", "Gemini · tools · gRPC"),
+            ("Answers, edits", "Flutter · VS Code"),
+        ],
+        "note": "Flask backend · C++20 agent engine over gRPC · Flutter app · VS Code extension",
     },
     {
         "repo": "Code-Context-Aggregator",
@@ -80,6 +105,14 @@ FEATURED = [
         "category": "DEVELOPER TOOLS · LLM",
         "description": "Pick files from a visual tree and pack the right code context for LLMs, split by token budget.",
         "tags": ["JavaScript", "Node.js", "tiktoken", "Windows"],
+        "flow": [
+            ("Project folder", "any codebase"),
+            ("File tree", "pick · auto-detect"),
+            ("tiktoken", "count tokens"),
+            ("Split", "by token budget"),
+            ("LLM context", "+ structure.txt"),
+        ],
+        "note": "Node.js + Express · saved project profiles · ships as a single Windows .exe",
     },
 ]
 
@@ -118,6 +151,11 @@ FONT_CSS = f"""
 }}
 .s {{ font-family: 'Space Grotesk', 'Segoe UI', Helvetica, Arial, sans-serif; }}
 .m {{ font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace; }}
+.fx {{ animation: fx 2.4s ease-in-out infinite; opacity: 0; }}
+.fy {{ animation: fy 2.4s ease-in-out infinite; opacity: 0; }}
+@keyframes fx {{ 0% {{ transform: translateX(0); opacity: 0; }} 20%, 80% {{ opacity: 1; }} 100% {{ transform: translateX(var(--d)); opacity: 0; }} }}
+@keyframes fy {{ 0% {{ transform: translateY(0); opacity: 0; }} 20%, 80% {{ opacity: 1; }} 100% {{ transform: translateY(var(--d)); opacity: 0; }} }}
+@media (prefers-reduced-motion: reduce) {{ .fx, .fy {{ animation: none; opacity: 0; }} }}
 """
 
 
@@ -276,18 +314,6 @@ def release_downloads(repo: str) -> int | None:
     return sum(asset.get("download_count", 0) for rel in releases for asset in rel.get("assets", []))
 
 
-def commit_activity(repo: str) -> list[int] | None:
-    # GitHub computes these stats lazily and answers 202 until they are ready.
-    for attempt in range(6):
-        status, data = api(f"repos/{LOGIN}/{repo}/stats/commit_activity")
-        if status == 200 and isinstance(data, list) and data:
-            return [int(week["total"]) for week in data][-52:]
-        if status not in (202, 200):
-            return None
-        time.sleep(2 + attempt * 2)
-    return None
-
-
 def languages(repo: str) -> list[list] | None:
     status, data = api(f"repos/{LOGIN}/{repo}/languages")
     if status != 200 or not isinstance(data, dict):
@@ -360,9 +386,7 @@ def fetch(cache: dict) -> dict:
             downloads = release_downloads(name)
             if downloads is not None:
                 entry["installs"] = downloads
-        activity = commit_activity(name)
-        if activity is not None:
-            entry["commits"] = activity
+        entry.pop("commits", None)
         langs = languages(name)
         if langs is not None:
             entry["languages"] = langs
@@ -428,13 +452,15 @@ def impact_metrics(data: dict) -> list[tuple[str, str, str, str]]:
     ]
 
 
-def install_rows(data: dict, limit: int = 4) -> list[tuple[str, int]]:
-    titles = {f["repo"]: f["title"] for f in FEATURED}
-    ranked = sorted(((n, v) for n, v in data.get("downloads", {}).items() if v > 0), key=lambda kv: -kv[1])
-    rows = [(titles.get(n, n.replace("-", " ").replace("_", " ")), v) for n, v in ranked[:limit]]
-    rest = sum(v for _, v in ranked[limit:])
+def install_rows(data: dict) -> list[tuple[str, int]]:
+    """Installs per featured project, with everything else grouped together."""
+    downloads = data.get("downloads", {})
+    rows = [(f["title"], downloads.get(f["repo"], 0)) for f in FEATURED]
+    rows = sorted((row for row in rows if row[1] > 0), key=lambda row: -row[1])
+    featured = {f["repo"] for f in FEATURED}
+    rest = sum(v for n, v in downloads.items() if n not in featured)
     if rest:
-        rows.append(("Everything else", rest))
+        rows.append(("Other projects", rest))
     return rows
 
 
@@ -519,26 +545,6 @@ def lang_share(entry: dict, top: int = 3) -> list[tuple[str, float]]:
     return head
 
 
-def commit_chart(values: list[int], x: float, baseline: float, width: float, height: float) -> list[str]:
-    values = (values or [])[-52:]
-    if not values:
-        return [t(x, baseline - height / 2, "No activity data yet.", 12, C["dim"])]
-    values = [0] * (52 - len(values)) + values
-    step = width / 52
-    bar = step * 0.62
-    # A floor on the scale keeps a single commit from looking like a burst.
-    peak = max(max(values), 8)
-    out = [hline(x, x + width, baseline + 0.5, C["tick"])]
-    for i, value in enumerate(values):
-        bx = x + i * step + (step - bar) / 2
-        if value <= 0:
-            continue
-        # Square-root scale keeps small weeks visible next to big bursts.
-        h = max(2.5, height * (value / peak) ** 0.5)
-        out.append(f'<rect x="{bx:.2f}" y="{baseline - h:.2f}" width="{bar:.2f}" height="{h:.2f}" rx="1" fill="{C["text"]}"/>')
-    return out
-
-
 def lang_bar(shares: list[tuple[str, float]], x: float, y: float, width: float, height: float = 6) -> list[str]:
     out = [
         f'<clipPath id="lb"><rect x="{x}" y="{y}" width="{width}" height="{height}" rx="{height / 2}"/></clipPath>',
@@ -595,20 +601,82 @@ def metric_row(entry: dict, x: float, y: float, size: float) -> list[str]:
     return out
 
 
-def chart_span_label() -> str:
-    start = date.today() - timedelta(weeks=52)
-    return start.strftime("%b %Y").upper()
+def fit_size(text: str, size: float, width: float, mono: bool = False, floor: float = 8.5) -> float:
+    while size > floor:
+        w = len(text) * size * 0.6 if mono else sans_width(text, size)
+        if w <= width:
+            break
+        size -= 0.5
+    return size
+
+
+def flow_row(steps, x: float, y: float, width: float, height: float = 64, gap: float = 30) -> list[str]:
+    """Horizontal pipeline: boxes joined by arrows, with a dot travelling along each arrow."""
+    n = len(steps)
+    w = (width - gap * (n - 1)) / n
+    out = []
+    for i, (title, detail) in enumerate(steps):
+        bx = x + i * (w + gap)
+        last = i == n - 1
+        fill, stroke = (C["text"], C["text"]) if last else ("#FAFAFB", C["tick"])
+        out.append(f'<rect x="{bx:.1f}" y="{y}" width="{w:.1f}" height="{height}" rx="10" fill="{fill}" stroke="{stroke}"/>')
+        cx = bx + w / 2
+        ts = fit_size(title, 14, w - 18)
+        ds = fit_size(detail, 10, w - 14, mono=True)
+        out.append(t(cx, y + height / 2 - 2, title, ts, "#FFFFFF" if last else C["text"], weight=500, anchor="middle"))
+        out.append(t(cx, y + height / 2 + 16, detail, ds, GRAYS[2], mono=True, anchor="middle"))
+        if not last:
+            ax1, ax2, ay = bx + w + 5, bx + w + gap - 5, y + height / 2
+            out.append(f'<line x1="{ax1:.1f}" y1="{ay}" x2="{ax2 - 1:.1f}" y2="{ay}" stroke="{GRAYS[3]}" stroke-width="1.2"/>')
+            out.append(f'<path d="M{ax2 - 4:.1f} {ay - 3.5}L{ax2:.1f} {ay}L{ax2 - 4:.1f} {ay + 3.5}" stroke="{GRAYS[3]}" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+            out.append(
+                f'<circle class="fx" style="--d:{ax2 - ax1 - 6:.0f}px;animation-delay:{i * 0.6:.1f}s" cx="{ax1 + 1:.1f}" cy="{ay}" r="2.6" fill="{C["accent"]}"/>'
+            )
+    return out
+
+
+def flow_column(steps, x: float, y: float, width: float, height: float = 52, gap: float = 22) -> list[str]:
+    """Vertical pipeline for the mobile cards."""
+    out = []
+    n = len(steps)
+    for i, (title, detail) in enumerate(steps):
+        by = y + i * (height + gap)
+        last = i == n - 1
+        fill, stroke = (C["text"], C["text"]) if last else ("#FAFAFB", C["tick"])
+        out.append(f'<rect x="{x}" y="{by:.1f}" width="{width}" height="{height}" rx="10" fill="{fill}" stroke="{stroke}"/>')
+        out.append(t(x + 18, by + height / 2 + 6, f"{i + 1}", 13, C["accent"] if not last else "#FFFFFF", mono=True, weight=600))
+        out.append(t(x + 44, by + height / 2 + 6.5, title, 18, "#FFFFFF" if last else C["text"], weight=500))
+        ds = fit_size(detail, 13, width - 64 - sans_width(title, 18) - 16, mono=True)
+        out.append(t(x + width - 18, by + height / 2 + 5, detail, ds, GRAYS[2], mono=True, anchor="end"))
+        if not last:
+            cx, ay1, ay2 = x + 26, by + height + 4, by + height + gap - 4
+            out.append(f'<line x1="{cx}" y1="{ay1:.1f}" x2="{cx}" y2="{ay2 - 1:.1f}" stroke="{GRAYS[3]}" stroke-width="1.2"/>')
+            out.append(f'<path d="M{cx - 3.5} {ay2 - 4:.1f}L{cx} {ay2:.1f}L{cx + 3.5} {ay2 - 4:.1f}" stroke="{GRAYS[3]}" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+            out.append(
+                f'<circle class="fy" style="--d:{ay2 - ay1 - 4:.0f}px;animation-delay:{i * 0.6:.1f}s" cx="{cx}" cy="{ay1 + 1:.1f}" r="2.6" fill="{C["accent"]}"/>'
+            )
+    return out
+
+
+def lang_rows(shares, x: float, y: float, width: float, size: float, step: float) -> list[str]:
+    out = []
+    for i, (name, share) in enumerate(shares[:4]):
+        ry = y + i * step
+        out.append(t(x, ry, name, size, C["text"] if i == 0 else C["muted"]))
+        out.append(t(x + width, ry, f"{share:.0f}%", size * 0.88, C["dim"], mono=True, anchor="end"))
+        out.append(f'<rect x="{x}" y="{ry + 7}" width="{width}" height="3" rx="1.5" fill="{C["faint"]}"/>')
+        out.append(f'<rect x="{x}" y="{ry + 7}" width="{max(3, width * share / 100):.1f}" height="3" rx="1.5" fill="{GRAYS[min(i, 3)]}"/>')
+    return out
 
 
 def repo_desc(item: dict, entry: dict) -> str:
-    total = sum(entry.get("commits") or [])
     parts = [
         f"{item['title']}: {item['description']}",
         f"{entry.get('stars', 0)} stars, {entry.get('forks', 0)} forks",
     ]
     if entry.get("installs"):
         parts.append(f"{entry['installs']:,} installs")
-    parts.append(f"{total} commits in the last 52 weeks")
+    parts.append("How it works: " + " → ".join(f"{a} ({b})" for a, b in item["flow"]))
     shares = lang_share(entry)
     if shares:
         parts.append("languages: " + ", ".join(f"{n} {p:.0f}%" for n, p in shares))
@@ -616,36 +684,32 @@ def repo_desc(item: dict, entry: dict) -> str:
 
 
 def repo_desktop(index: int, item: dict, entry: dict) -> str:
-    W, H = 880, 236
-    commits = entry.get("commits") or []
+    W, H = 880, 404
     shares = lang_share(entry)
-    rx, rw = 534, W - 40 - 534
+    rx, rw = 572, W - 40 - 572
     body = [
         t(40, 48, f"{index:02d}", 11.5, C["accent"], mono=True, weight=600, spacing=1),
         t(66, 48, item["category"], 11, C["dim"], mono=True, spacing=1.2),
         t(40, 92, item["title"], 30, weight=500, spacing=-0.6),
     ]
-    for i, line in enumerate(wrap(item["description"], 54)[:2]):
+    for i, line in enumerate(wrap(item["description"], 60)[:2]):
         body.append(t(40, 124 + i * 22, line, 15, C["muted"]))
-    body.append(t(40, 182, fit_tags(item["tags"], 52), 11.5, C["dim"], mono=True, spacing=0.2))
+    body.append(t(40, 182, fit_tags(item["tags"], 60), 11.5, C["dim"], mono=True, spacing=0.2))
     body.extend(metric_row(entry, 40, 210, 14))
-    body.append(vline(504, 34, 202))
-    body.append(t(rx, 48, "COMMITS · 52 WEEKS", 10.5, C["dim"], mono=True, spacing=1.2))
-    body.append(t(W - 40, 48, fmt(sum(commits)), 13, anchor="end", weight=600))
-    body.extend(commit_chart(commits, rx, 124, rw, 58))
-    body.append(t(rx, 142, chart_span_label(), 9.5, C["dim"], mono=True, spacing=0.8))
-    body.append(t(W - 40, 142, "NOW", 9.5, C["dim"], mono=True, anchor="end", spacing=0.8))
-    body.append(t(rx, 172, "LANGUAGES", 10.5, C["dim"], mono=True, spacing=1.2))
-    body.extend(lang_bar(shares, rx, 182, rw))
-    body.extend(lang_legend(shares, rx, 212, rw, 12))
+    body.append(vline(540, 34, 214))
+    body.append(t(rx, 48, "LANGUAGES", 10.5, C["dim"], mono=True, spacing=1.2))
+    body.extend(lang_rows(shares, rx, 80, rw, 13, 36))
+    body.append(hline(40, W - 40, 238))
+    body.append(t(40, 270, "HOW IT WORKS", 10.5, C["dim"], mono=True, spacing=1.3))
+    body.extend(flow_row(item["flow"], 40, 290, W - 80))
+    body.append(t(40, 384, item["note"], 12, C["dim"]))
     return svg(W, H, item["title"], repo_desc(item, entry), body)
 
 
 def repo_mobile(index: int, item: dict, entry: dict) -> str:
     W = 480
-    commits = entry.get("commits") or []
     shares = lang_share(entry)
-    lines = wrap(item["description"], 38)[:3]
+    lines = wrap(item["description"], 38)[:4]
     y = 128 + len(lines) * 27
     body = [
         t(28, 46, f"{index:02d}", 13, C["accent"], mono=True, weight=600),
@@ -658,15 +722,19 @@ def repo_mobile(index: int, item: dict, entry: dict) -> str:
     body.extend(metric_row(entry, 28, y + 48, 17))
     y += 76
     body.append(hline(28, W - 28, y))
-    body.append(t(28, y + 34, "COMMITS · 52 WEEKS", 12, C["dim"], mono=True, spacing=1))
-    body.append(t(W - 28, y + 34, fmt(sum(commits)), 15, anchor="end", weight=600))
-    body.extend(commit_chart(commits, 28, y + 112, W - 56, 62))
-    body.append(t(28, y + 132, chart_span_label(), 11, C["dim"], mono=True))
-    body.append(t(W - 28, y + 132, "NOW", 11, C["dim"], mono=True, anchor="end"))
-    body.append(t(28, y + 168, "LANGUAGES", 12, C["dim"], mono=True, spacing=1))
-    body.extend(lang_bar(shares, 28, y + 180, W - 56, 7))
-    body.extend(lang_legend(shares, 28, y + 212, W - 56, 14))
-    H = int(y + 238)
+    body.append(t(28, y + 34, "HOW IT WORKS", 12, C["dim"], mono=True, spacing=1))
+    steps = item["flow"]
+    body.extend(flow_column(steps, 28, y + 52, W - 56))
+    y += 52 + len(steps) * 74 - 22
+    note_lines = wrap(item["note"], 44)[:3]
+    for i, line in enumerate(note_lines):
+        body.append(t(28, y + 30 + i * 22, line, 14.5, C["dim"]))
+    y += 30 + len(note_lines) * 22
+    body.append(hline(28, W - 28, y))
+    body.append(t(28, y + 34, "LANGUAGES", 12, C["dim"], mono=True, spacing=1))
+    body.extend(lang_bar(shares, 28, y + 46, W - 56, 7))
+    body.extend(lang_legend(shares, 28, y + 78, W - 56, 14))
+    H = int(y + 104)
     return svg(W, H, item["title"], repo_desc(item, entry), body)
 
 
@@ -684,6 +752,9 @@ def render(data: dict) -> None:
         files[f"repo-{item['slug']}-mobile.svg"] = repo_mobile(index, item, entry)
     for name, content in files.items():
         (CARD_DIR / name).write_text(content, encoding="utf-8")
+    for stale in CARD_DIR.glob("repo-*.svg"):
+        if stale.name not in files:
+            stale.unlink()
     print(f"Wrote {len(files)} cards to {CARD_DIR.relative_to(ROOT)}/")
 
 

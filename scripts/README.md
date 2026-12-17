@@ -16,7 +16,7 @@ python scripts/generate_profile.py --render-only                     # render fr
 | Installs | Sum of release asset downloads across every public, non-fork repository |
 | Stars | Sum of stargazers across the same repositories |
 | Profile views | The [komarev](https://github.com/antonkomarev/github-profile-views-counter) counter whose badge sits in the README footer |
-| Per-project charts | Weekly commits for the last 52 weeks, and language bytes |
+| Per-project languages | Language bytes from the GitHub API |
 
 Everything is cached in `assets/data/profile.json`. If a request fails, the
 last known value is kept rather than drawn as zero.
@@ -26,8 +26,9 @@ last known value is kept rather than drawn as zero.
 `assets/cards/` gets a desktop and a mobile version of each card:
 
 - `header-*` — name, tagline, focus areas
-- `impact-*` — installs, stars, profile views, and installs by project
-- `repo-<slug>-*` — one card per featured project
+- `impact-*` — installs, stars, profile views, and installs per featured project
+- `repo-<slug>-*` — one card per featured project: stats, languages, and a
+  "How it works" diagram of what the project does
 
 ## Changing the content
 
@@ -35,7 +36,8 @@ Edit the block at the top of `generate_profile.py`:
 
 - `NAME`, `TAGLINE`, `FOCUS` for the header
 - `FEATURED` for which repositories get a card, with their title, category,
-  one-line description and tags
+  one-line description, tags, and the `flow` steps and `note` drawn in the
+  "How it works" diagram
 
 Colours live in `C` and `GRAYS`. The GitHub Action in
 `.github/workflows/profile.yml` reruns the script daily and commits the result.

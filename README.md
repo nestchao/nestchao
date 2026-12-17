@@ -17,7 +17,7 @@
 <a href="https://github.com/nestchao/Hotspot-Bypass-VPN-Unlimited-Hotspot">
   <picture>
     <source media="(max-width: 600px)" srcset="assets/cards/repo-hotspot-mobile.svg">
-    <img src="assets/cards/repo-hotspot-desktop.svg" alt="Hotspot Bypass VPN: share your phone's mobile data with Windows and Android over Wi-Fi Direct, with stars, installs, weekly commits and languages." width="100%">
+    <img src="assets/cards/repo-hotspot-desktop.svg" alt="Hotspot Bypass VPN: share your phone's mobile data with Windows and Android. How it works: host phone, Wi-Fi Direct group, SOCKS5 proxy on the phone, tun2socks and Wintun tunnel, then laptops and phones share all traffic." width="100%">
   </picture>
 </a>
 <p align="right"><sub><a href="https://github.com/nestchao/Hotspot-Bypass-VPN-Unlimited-Hotspot/releases/latest">Download</a> &nbsp;·&nbsp; <a href="https://github.com/nestchao/Hotspot-Bypass-VPN-Unlimited-Hotspot">Source</a></sub></p>
@@ -25,30 +25,30 @@
 <a href="https://github.com/nestchao/SonicBrief">
   <picture>
     <source media="(max-width: 600px)" srcset="assets/cards/repo-sonicbrief-mobile.svg">
-    <img src="assets/cards/repo-sonicbrief-desktop.svg" alt="SonicBrief: video and audio to timestamped transcripts and summaries with local Whisper, with stars, installs, weekly commits and languages." width="100%">
+    <img src="assets/cards/repo-sonicbrief-desktop.svg" alt="SonicBrief: video and audio to transcripts and summaries. How it works: link or file, yt-dlp and FFmpeg, faster-whisper on device, timestamped transcript, optional Gemini summary." width="100%">
   </picture>
 </a>
 <p align="right"><sub><a href="https://github.com/nestchao/SonicBrief/releases/latest">Download</a> &nbsp;·&nbsp; <a href="https://github.com/nestchao/SonicBrief">Source</a></sub></p>
 
-<a href="https://github.com/nestchao/redmi-pad-se-87-root">
+<a href="https://github.com/nestchao/Synapse-Flow">
   <picture>
-    <source media="(max-width: 600px)" srcset="assets/cards/repo-redmi-root-mobile.svg">
-    <img src="assets/cards/repo-redmi-root-desktop.svg" alt="Redmi Pad SE 8.7 Root: full root with a locked bootloader on HyperOS 3, with stars, installs, weekly commits and languages." width="100%">
+    <source media="(max-width: 600px)" srcset="assets/cards/repo-synapse-flow-mobile.svg">
+    <img src="assets/cards/repo-synapse-flow-desktop.svg" alt="Synapse Flow: an AI study hub and code workspace. How it works: PDFs and repos are parsed with OCR and Tree-sitter, indexed in FAISS and a code graph, and a C++ Gemini agent returns answers and edits in a Flutter app and VS Code." width="100%">
   </picture>
 </a>
-<p align="right"><sub><a href="https://github.com/nestchao/redmi-pad-se-87-root/releases/latest">Download</a> &nbsp;·&nbsp; <a href="https://github.com/nestchao/redmi-pad-se-87-root">Write-up</a></sub></p>
+<p align="right"><sub><a href="https://github.com/nestchao/Synapse-Flow">Source</a></sub></p>
 
 <a href="https://github.com/nestchao/Code-Context-Aggregator">
   <picture>
     <source media="(max-width: 600px)" srcset="assets/cards/repo-code-context-mobile.svg">
-    <img src="assets/cards/repo-code-context-desktop.svg" alt="Code Context Aggregator: pack the right code context for LLMs from a visual file tree, with stars, installs, weekly commits and languages." width="100%">
+    <img src="assets/cards/repo-code-context-desktop.svg" alt="Code Context Aggregator: pack code context for LLMs. How it works: project folder, visual file tree, tiktoken token count, split by token budget, LLM-ready context." width="100%">
   </picture>
 </a>
 <p align="right"><sub><a href="https://github.com/nestchao/Code-Context-Aggregator/releases/latest">Download</a> &nbsp;·&nbsp; <a href="https://github.com/nestchao/Code-Context-Aggregator">Source</a></sub></p>
 
 ### Also built
 
-- [**Synapse Flow**](https://github.com/nestchao/Synapse-Flow) — an AI study hub and code workspace: automated notes, exam solver, repository sync.
+- [**Redmi Pad SE 8.7 Root**](https://github.com/nestchao/redmi-pad-se-87-root) — full root with a locked bootloader on HyperOS 3 / Android 16, with a 14-chapter write-up.
 - [**floatwin**](https://github.com/nestchao/floatwin) — a floating ball that opens any Android app in a freeform window (root, HyperOS, MIUI).
 - [**XiaobaoYingYuan APK**](https://github.com/nestchao/XiaobaoYingYuan_APK) — a Jetpack Compose streaming client with Clean Architecture and MVVM.
 - [**AI Studio Bridge**](https://github.com/nestchao/ai-studio-bridge) — a thread-safe Python wrapper that automates Gemini in Google AI Studio.
@@ -65,5 +65,5 @@
 <p align="center">
   <img src="https://komarev.com/ghpvc/?username=nestchao&label=profile%20views&color=111113&style=flat-square" alt="Profile views">
   <br>
-  <sub>Installs, stars and charts refresh daily from the GitHub API.</sub>
+  <sub>Installs, stars and languages refresh daily from the GitHub API.</sub>
 </p>

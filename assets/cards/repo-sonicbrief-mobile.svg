@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="523" viewBox="0 0 480 523" fill="none" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="863" viewBox="0 0 480 863" fill="none" role="img" aria-labelledby="title desc">
   <title id="title">SonicBrief</title>
-  <desc id="desc">SonicBrief: Video and audio to timestamped transcripts and clean summaries. Local Whisper, no accounts, no uploads.; 1 stars, 1 forks; 97 installs; 164 commits in the last 52 weeks; languages: Kotlin 33%, Python 23%, TypeScript 23%, Other 21%.</desc>
+  <desc id="desc">SonicBrief: Video and audio to timestamped transcripts and clean summaries. Local Whisper, no accounts, no uploads.; 1 stars, 1 forks; 97 installs; How it works: Link or file (YouTube · Bilibili · MP4) → yt-dlp + FFmpeg (fetch, extract audio) → faster-whisper (on device · CUDA/CPU) → Transcript (timestamped · SRT) → Summary (Gemini, optional); languages: Kotlin 33%, Python 23%, TypeScript 23%, Other 21%.</desc>
   <style>
 @font-face {
   font-family: 'Space Grotesk';
@@ -14,8 +14,13 @@
 }
 .s { font-family: 'Space Grotesk', 'Segoe UI', Helvetica, Arial, sans-serif; }
 .m { font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace; }
+.fx { animation: fx 2.4s ease-in-out infinite; opacity: 0; }
+.fy { animation: fy 2.4s ease-in-out infinite; opacity: 0; }
+@keyframes fx { 0% { transform: translateX(0); opacity: 0; } 20%, 80% { opacity: 1; } 100% { transform: translateX(var(--d)); opacity: 0; } }
+@keyframes fy { 0% { transform: translateY(0); opacity: 0; } 20%, 80% { opacity: 1; } 100% { transform: translateY(var(--d)); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fx, .fy { animation: none; opacity: 0; } }
 </style>
-  <rect x=".5" y=".5" width="479" height="522" rx="15.5" fill="#FFFFFF" stroke="#E7E8EA"/>
+  <rect x=".5" y=".5" width="479" height="862" rx="15.5" fill="#FFFFFF" stroke="#E7E8EA"/>
   <text x="28.0" y="46.0" class="m" font-size="13" font-weight="600" fill="#2F6FEB">02</text>
   <text x="58.0" y="46.0" class="m" font-size="12" font-weight="400" fill="#9A9EA6" letter-spacing="0.6">AI · ANDROID · WINDOWS · MCP</text>
   <text x="28.0" y="94.0" class="s" font-size="32" font-weight="500" fill="#111113" letter-spacing="-0.6">SonicBrief</text>
@@ -33,31 +38,57 @@
   <text x="246.2" y="257.0" class="s" font-size="17" font-weight="600" fill="#111113">97</text>
   <text x="271.2" y="257.0" class="s" font-size="17" font-weight="400" fill="#9A9EA6">installs</text>
   <line x1="28" y1="285" x2="452" y2="285" stroke="#EEEFF1"/>
-  <text x="28.0" y="319.0" class="m" font-size="12" font-weight="400" fill="#9A9EA6" letter-spacing="1">COMMITS · 52 WEEKS</text>
-  <text x="452.0" y="319.0" class="s" font-size="15" font-weight="600" fill="#111113" text-anchor="end">164</text>
-  <line x1="28" y1="397.5" x2="452" y2="397.5" stroke="#E2E4E7"/>
-  <rect x="331.24" y="390.24" width="5.06" height="6.76" rx="1" fill="#111113"/>
-  <rect x="355.70" y="373.57" width="5.06" height="23.43" rx="1" fill="#111113"/>
-  <rect x="363.86" y="335.00" width="5.06" height="62.00" rx="1" fill="#111113"/>
-  <rect x="380.16" y="372.61" width="5.06" height="24.39" rx="1" fill="#111113"/>
-  <rect x="404.63" y="347.29" width="5.06" height="49.71" rx="1" fill="#111113"/>
-  <text x="28.0" y="417.0" class="m" font-size="11" font-weight="400" fill="#9A9EA6">DEC 2025</text>
-  <text x="452.0" y="417.0" class="m" font-size="11" font-weight="400" fill="#9A9EA6" text-anchor="end">NOW</text>
-  <text x="28.0" y="453.0" class="m" font-size="12" font-weight="400" fill="#9A9EA6" letter-spacing="1">LANGUAGES</text>
-  <clipPath id="lb"><rect x="28" y="465" width="424" height="7" rx="3.5"/></clipPath>
-  <g clip-path="url(#lb)"><rect x="28" y="465" width="424" height="7" fill="#F1F2F4"/>
-  <rect x="28.00" y="465" width="142.04" height="7" fill="#111113"/>
-  <rect x="169.54" y="465" width="97.56" height="7" fill="#5C6068"/>
-  <rect x="266.60" y="465" width="96.24" height="7" fill="#9A9EA6"/>
-  <rect x="362.34" y="465" width="90.16" height="7" fill="#C8CBD0"/>
+  <text x="28.0" y="319.0" class="m" font-size="12" font-weight="400" fill="#9A9EA6" letter-spacing="1">HOW IT WORKS</text>
+  <rect x="28" y="337.0" width="424" height="52" rx="10" fill="#FAFAFB" stroke="#E2E4E7"/>
+  <text x="46.0" y="369.0" class="m" font-size="13" font-weight="600" fill="#2F6FEB">1</text>
+  <text x="72.0" y="369.5" class="s" font-size="18" font-weight="500" fill="#111113">Link or file</text>
+  <text x="434.0" y="368.0" class="m" font-size="13" font-weight="400" fill="#9A9EA6" text-anchor="end">YouTube · Bilibili · MP4</text>
+  <line x1="54" y1="393.0" x2="54" y2="406.0" stroke="#C8CBD0" stroke-width="1.2"/>
+  <path d="M50.5 403.0L54 407.0L57.5 403.0" stroke="#C8CBD0" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="fy" style="--d:10px;animation-delay:0.0s" cx="54" cy="394.0" r="2.6" fill="#2F6FEB"/>
+  <rect x="28" y="411.0" width="424" height="52" rx="10" fill="#FAFAFB" stroke="#E2E4E7"/>
+  <text x="46.0" y="443.0" class="m" font-size="13" font-weight="600" fill="#2F6FEB">2</text>
+  <text x="72.0" y="443.5" class="s" font-size="18" font-weight="500" fill="#111113">yt-dlp + FFmpeg</text>
+  <text x="434.0" y="442.0" class="m" font-size="13" font-weight="400" fill="#9A9EA6" text-anchor="end">fetch, extract audio</text>
+  <line x1="54" y1="467.0" x2="54" y2="480.0" stroke="#C8CBD0" stroke-width="1.2"/>
+  <path d="M50.5 477.0L54 481.0L57.5 477.0" stroke="#C8CBD0" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="fy" style="--d:10px;animation-delay:0.6s" cx="54" cy="468.0" r="2.6" fill="#2F6FEB"/>
+  <rect x="28" y="485.0" width="424" height="52" rx="10" fill="#FAFAFB" stroke="#E2E4E7"/>
+  <text x="46.0" y="517.0" class="m" font-size="13" font-weight="600" fill="#2F6FEB">3</text>
+  <text x="72.0" y="517.5" class="s" font-size="18" font-weight="500" fill="#111113">faster-whisper</text>
+  <text x="434.0" y="516.0" class="m" font-size="13" font-weight="400" fill="#9A9EA6" text-anchor="end">on device · CUDA/CPU</text>
+  <line x1="54" y1="541.0" x2="54" y2="554.0" stroke="#C8CBD0" stroke-width="1.2"/>
+  <path d="M50.5 551.0L54 555.0L57.5 551.0" stroke="#C8CBD0" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="fy" style="--d:10px;animation-delay:1.2s" cx="54" cy="542.0" r="2.6" fill="#2F6FEB"/>
+  <rect x="28" y="559.0" width="424" height="52" rx="10" fill="#FAFAFB" stroke="#E2E4E7"/>
+  <text x="46.0" y="591.0" class="m" font-size="13" font-weight="600" fill="#2F6FEB">4</text>
+  <text x="72.0" y="591.5" class="s" font-size="18" font-weight="500" fill="#111113">Transcript</text>
+  <text x="434.0" y="590.0" class="m" font-size="13" font-weight="400" fill="#9A9EA6" text-anchor="end">timestamped · SRT</text>
+  <line x1="54" y1="615.0" x2="54" y2="628.0" stroke="#C8CBD0" stroke-width="1.2"/>
+  <path d="M50.5 625.0L54 629.0L57.5 625.0" stroke="#C8CBD0" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="fy" style="--d:10px;animation-delay:1.8s" cx="54" cy="616.0" r="2.6" fill="#2F6FEB"/>
+  <rect x="28" y="633.0" width="424" height="52" rx="10" fill="#111113" stroke="#111113"/>
+  <text x="46.0" y="665.0" class="m" font-size="13" font-weight="600" fill="#FFFFFF">5</text>
+  <text x="72.0" y="665.5" class="s" font-size="18" font-weight="500" fill="#FFFFFF">Summary</text>
+  <text x="434.0" y="664.0" class="m" font-size="13" font-weight="400" fill="#9A9EA6" text-anchor="end">Gemini, optional</text>
+  <text x="28.0" y="715.0" class="s" font-size="14.5" font-weight="400" fill="#9A9EA6">One engine, four ways in: Windows app ·</text>
+  <text x="28.0" y="737.0" class="s" font-size="14.5" font-weight="400" fill="#9A9EA6">Android app · Chrome extension · MCP server</text>
+  <line x1="28" y1="759" x2="452" y2="759" stroke="#EEEFF1"/>
+  <text x="28.0" y="793.0" class="m" font-size="12" font-weight="400" fill="#9A9EA6" letter-spacing="1">LANGUAGES</text>
+  <clipPath id="lb"><rect x="28" y="805" width="424" height="7" rx="3.5"/></clipPath>
+  <g clip-path="url(#lb)"><rect x="28" y="805" width="424" height="7" fill="#F1F2F4"/>
+  <rect x="28.00" y="805" width="142.04" height="7" fill="#111113"/>
+  <rect x="169.54" y="805" width="97.56" height="7" fill="#5C6068"/>
+  <rect x="266.60" y="805" width="96.24" height="7" fill="#9A9EA6"/>
+  <rect x="362.34" y="805" width="90.16" height="7" fill="#C8CBD0"/>
   </g>
-  <rect x="28.0" y="487.5" width="8.4" height="8.4" rx="1.5" fill="#111113"/>
-  <text x="41.3" y="497.0" class="s" font-size="14" font-weight="400" fill="#5C6068">Kotlin</text>
-  <text x="87.9" y="497.0" class="m" font-size="12.88" font-weight="400" fill="#9A9EA6">33%</text>
-  <rect x="134.1" y="487.5" width="8.4" height="8.4" rx="1.5" fill="#5C6068"/>
-  <text x="147.4" y="497.0" class="s" font-size="14" font-weight="400" fill="#5C6068">Python</text>
-  <text x="200.8" y="497.0" class="m" font-size="12.88" font-weight="400" fill="#9A9EA6">23%</text>
-  <rect x="247.0" y="487.5" width="8.4" height="8.4" rx="1.5" fill="#9A9EA6"/>
-  <text x="260.3" y="497.0" class="s" font-size="14" font-weight="400" fill="#5C6068">TypeScript</text>
-  <text x="340.0" y="497.0" class="m" font-size="12.88" font-weight="400" fill="#9A9EA6">23%</text>
+  <rect x="28.0" y="827.5" width="8.4" height="8.4" rx="1.5" fill="#111113"/>
+  <text x="41.3" y="837.0" class="s" font-size="14" font-weight="400" fill="#5C6068">Kotlin</text>
+  <text x="87.9" y="837.0" class="m" font-size="12.88" font-weight="400" fill="#9A9EA6">33%</text>
+  <rect x="134.1" y="827.5" width="8.4" height="8.4" rx="1.5" fill="#5C6068"/>
+  <text x="147.4" y="837.0" class="s" font-size="14" font-weight="400" fill="#5C6068">Python</text>
+  <text x="200.8" y="837.0" class="m" font-size="12.88" font-weight="400" fill="#9A9EA6">23%</text>
+  <rect x="247.0" y="827.5" width="8.4" height="8.4" rx="1.5" fill="#9A9EA6"/>
+  <text x="260.3" y="837.0" class="s" font-size="14" font-weight="400" fill="#5C6068">TypeScript</text>
+  <text x="340.0" y="837.0" class="m" font-size="12.88" font-weight="400" fill="#9A9EA6">23%</text>
 </svg>
