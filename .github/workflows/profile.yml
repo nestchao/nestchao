@@ -1,27 +1,27 @@
-name: Profile signal cards
+name: Profile cards
 
 on:
   schedule:
-    # Refresh once a day, just after 02:00 UTC (10:00 in Kuala Lumpur).
+    # Refresh once a day, just after 02:00 UTC.
     - cron: "23 2 * * *"
   workflow_dispatch:
   push:
     branches:
       - main
     paths:
-      - "scripts/generate_stats.py"
+      - "scripts/generate_profile.py"
       - "assets/fonts/**"
-      - ".github/workflows/stats.yml"
+      - ".github/workflows/profile.yml"
 
 permissions:
   contents: write
 
 concurrency:
-  group: profile-signal
+  group: profile-cards
   cancel-in-progress: true
 
 jobs:
-  stats:
+  cards:
     runs-on: ubuntu-latest
 
     steps:
@@ -33,20 +33,20 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate the signal cards
+      - name: Fetch numbers and render the cards
         env:
           GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
-        run: python scripts/generate_stats.py
+        run: python scripts/generate_profile.py
 
       - name: Commit refreshed cards
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/stats
+          git add assets/cards assets/data
           if git diff --cached --quiet; then
             echo "Nothing to commit — cards are already current."
           else
-            git commit -m "chore: refresh profile signal cards"
+            git commit -m "chore: refresh profile cards"
             git pull --rebase origin main
             git push
           fi
