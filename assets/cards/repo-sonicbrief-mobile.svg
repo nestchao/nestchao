@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="863" viewBox="0 0 480 863" fill="none" role="img" aria-labelledby="title desc">
   <title id="title">SonicBrief</title>
-  <desc id="desc">SonicBrief: Video and audio to timestamped transcripts and clean summaries. Local Whisper, no accounts, no uploads.; 1 stars, 1 forks; 97 installs; How it works: Link or file (YouTube · Bilibili · MP4) → yt-dlp + FFmpeg (fetch, extract audio) → faster-whisper (on device · CUDA/CPU) → Transcript (timestamped · SRT) → Summary (Gemini, optional); languages: Kotlin 33%, Python 23%, TypeScript 23%, Other 21%.</desc>
+  <desc id="desc">SonicBrief: Video and audio to timestamped transcripts and clean summaries. Local Whisper, no accounts, no uploads.; 1 stars, 1 forks; 94 installs; How it works: Link or file (YouTube · Bilibili · MP4) → yt-dlp + FFmpeg (fetch, extract audio) → faster-whisper (on device · CUDA/CPU) → Transcript (timestamped · SRT) → Summary (Gemini, optional); languages: Kotlin 33%, Python 23%, TypeScript 23%, Other 21%.</desc>
   <style>
 @font-face {
   font-family: 'Space Grotesk';
@@ -35,7 +35,7 @@
   <text x="146.6" y="257.0" class="s" font-size="17" font-weight="600" fill="#111113">1</text>
   <text x="158.7" y="257.0" class="s" font-size="17" font-weight="400" fill="#9A9EA6">fork</text>
   <g transform="translate(215.8 241.4) scale(1.062)" fill="none" stroke="#111113" stroke-width="1.4"><path d="M8 2v8.2M4.6 7l3.4 3.4L11.4 7M2.5 13.5h11" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <text x="240.5" y="257.0" class="s" font-size="17" font-weight="600" fill="#111113">97</text>
+  <text x="240.5" y="257.0" class="s" font-size="17" font-weight="600" fill="#111113">94</text>
   <text x="265.5" y="257.0" class="s" font-size="17" font-weight="400" fill="#9A9EA6">installs</text>
   <line x1="28" y1="285" x2="452" y2="285" stroke="#EEEFF1"/>
   <text x="28.0" y="319.0" class="m" font-size="12" font-weight="400" fill="#9A9EA6" letter-spacing="1">HOW IT WORKS</text>
