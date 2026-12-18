@@ -232,6 +232,7 @@
   <rect x="438.6" y="416.8" width="13.1" height="13.1" rx="2.9" fill="#2F6FEB" fill-opacity="0.56"/>
   <rect x="438.6" y="433.3" width="13.1" height="13.1" rx="2.9" fill="#2F6FEB" fill-opacity="0.56"/>
   <rect x="438.6" y="449.7" width="13.1" height="13.1" rx="2.9" fill="#2F6FEB" fill-opacity="0.56"/>
+  <rect x="438.6" y="466.1" width="13.1" height="13.1" rx="2.9" fill="#F1F2F4"/>
   <text x="28.0" y="531.7" class="s" font-size="14" font-weight="400" fill="#9A9EA6">Best day 181  ·  140 active days</text>
   <text x="368.8" y="561.7" class="s" font-size="13" font-weight="400" fill="#9A9EA6">current streak</text>
   <rect x="351.8" y="551.7" width="11" height="11" rx="2.4" fill="#2F6FEB"/>
