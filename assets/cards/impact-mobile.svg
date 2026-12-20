@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="592" viewBox="0 0 480 592" fill="none" role="img" aria-labelledby="title desc">
   <title id="title">Impact</title>
-  <desc id="desc">Installs: 6,073; Stars: 74; Profile Views: 300</desc>
+  <desc id="desc">Installs: 6,150; Stars: 75; Profile Views: 305</desc>
   <style>
 @font-face {
   font-family: 'Space Grotesk';
@@ -22,26 +22,26 @@
 </style>
   <rect x=".5" y=".5" width="479" height="591" rx="15.5" fill="#FFFFFF" stroke="#E7E8EA"/>
   <text x="28.0" y="46.0" class="m" font-size="13" font-weight="400" fill="#5C6068" letter-spacing="1.6">IMPACT</text>
-  <text x="452.0" y="46.0" class="m" font-size="12" font-weight="400" fill="#9A9EA6" text-anchor="end" letter-spacing="0.8">19 DEC 2026</text>
+  <text x="452.0" y="46.0" class="m" font-size="12" font-weight="400" fill="#9A9EA6" text-anchor="end" letter-spacing="0.8">20 DEC 2026</text>
   <line x1="28" y1="66" x2="452" y2="66" stroke="#EEEFF1"/>
   <g transform="translate(28.0 87.0) scale(1.000)" fill="none" stroke="#111113" stroke-width="1.4"><path d="M8 2v8.2M4.6 7l3.4 3.4L11.4 7M2.5 13.5h11" stroke-linecap="round" stroke-linejoin="round"/></g>
   <text x="54.0" y="100.0" class="m" font-size="13" font-weight="400" fill="#5C6068" letter-spacing="1.2">INSTALLS</text>
   <text x="28.0" y="128.0" class="s" font-size="15" font-weight="400" fill="#9A9EA6">release downloads on GitHub</text>
-  <text x="452.0" y="126.0" class="s" font-size="50" font-weight="300" fill="#111113" text-anchor="end" letter-spacing="-1.2">6,073</text>
+  <text x="452.0" y="126.0" class="s" font-size="50" font-weight="300" fill="#111113" text-anchor="end" letter-spacing="-1.2">6,150</text>
   <line x1="28" y1="154" x2="452" y2="154" stroke="#EEEFF1"/>
   <g transform="translate(28.0 179.0) scale(1.000)" fill="none" stroke="#111113" stroke-width="1.4"><path d="M8 1.6l1.95 3.96 4.37.64-3.16 3.08.75 4.35L8 11.58l-3.91 2.05.75-4.35L1.68 6.2l4.37-.64z" stroke-linejoin="round"/></g>
   <text x="54.0" y="192.0" class="m" font-size="13" font-weight="400" fill="#5C6068" letter-spacing="1.2">STARS</text>
   <text x="28.0" y="220.0" class="s" font-size="15" font-weight="400" fill="#9A9EA6">across 21 public repos</text>
-  <text x="452.0" y="218.0" class="s" font-size="50" font-weight="300" fill="#111113" text-anchor="end" letter-spacing="-1.2">74</text>
+  <text x="452.0" y="218.0" class="s" font-size="50" font-weight="300" fill="#111113" text-anchor="end" letter-spacing="-1.2">75</text>
   <line x1="28" y1="246" x2="452" y2="246" stroke="#EEEFF1"/>
   <g transform="translate(28.0 271.0) scale(1.000)" fill="none" stroke="#111113" stroke-width="1.4"><path d="M1.5 8s2.4-4.6 6.5-4.6S14.5 8 14.5 8s-2.4 4.6-6.5 4.6S1.5 8 1.5 8z" stroke-linejoin="round"/><circle cx="8" cy="8" r="2"/></g>
   <text x="54.0" y="284.0" class="m" font-size="13" font-weight="400" fill="#5C6068" letter-spacing="1.2">PROFILE VIEWS</text>
   <text x="28.0" y="312.0" class="s" font-size="15" font-weight="400" fill="#9A9EA6">visits to this profile</text>
-  <text x="452.0" y="310.0" class="s" font-size="50" font-weight="300" fill="#111113" text-anchor="end" letter-spacing="-1.2">300</text>
+  <text x="452.0" y="310.0" class="s" font-size="50" font-weight="300" fill="#111113" text-anchor="end" letter-spacing="-1.2">305</text>
   <line x1="28" y1="352" x2="452" y2="352" stroke="#EEEFF1"/>
   <text x="28.0" y="386.0" class="m" font-size="12" font-weight="400" fill="#9A9EA6" letter-spacing="1.2">INSTALLS BY PROJECT</text>
   <text x="28.0" y="420.0" class="s" font-size="16" font-weight="400" fill="#111113">Hotspot Bypass VPN</text>
-  <text x="452.0" y="420.0" class="s" font-size="16" font-weight="500" fill="#111113" text-anchor="end">5,820</text>
+  <text x="452.0" y="420.0" class="s" font-size="16" font-weight="500" fill="#111113" text-anchor="end">5,892</text>
   <rect x="28" y="430" width="424" height="6" rx="3" fill="#F1F2F4"/>
   <rect x="28" y="430" width="424.0" height="6" rx="3" fill="#111113"/>
   <text x="28.0" y="464.0" class="s" font-size="16" font-weight="400" fill="#5C6068">SonicBrief</text>
@@ -53,7 +53,7 @@
   <rect x="28" y="518" width="424" height="6" rx="3" fill="#F1F2F4"/>
   <rect x="28" y="518" width="3.0" height="6" rx="3" fill="#9A9EA6"/>
   <text x="28.0" y="552.0" class="s" font-size="16" font-weight="400" fill="#5C6068">Other projects</text>
-  <text x="452.0" y="552.0" class="s" font-size="16" font-weight="500" fill="#111113" text-anchor="end">157</text>
+  <text x="452.0" y="552.0" class="s" font-size="16" font-weight="500" fill="#111113" text-anchor="end">162</text>
   <rect x="28" y="562" width="424" height="6" rx="3" fill="#F1F2F4"/>
-  <rect x="28" y="562" width="11.4" height="6" rx="3" fill="#9A9EA6"/>
+  <rect x="28" y="562" width="11.7" height="6" rx="3" fill="#9A9EA6"/>
 </svg>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="404" viewBox="0 0 880 404" fill="none" role="img" aria-labelledby="title desc">
   <title id="title">Hotspot Bypass VPN</title>
-  <desc id="desc">Hotspot Bypass VPN: Share your phone's mobile data with Windows and Android over Wi-Fi Direct. No root, low latency.; 63 stars, 4 forks; 5,820 installs; How it works: Host phone (mobile data) → Wi-Fi Direct (2.4 / 5 GHz group) → SOCKS5 proxy (runs on the phone) → tun2socks (Wintun VPN tunnel) → Laptops, phones (all traffic shared); languages: Kotlin 29%, TypeScript 26%, Python 23%, Other 22%.</desc>
+  <desc id="desc">Hotspot Bypass VPN: Share your phone's mobile data with Windows and Android over Wi-Fi Direct. No root, low latency.; 64 stars, 4 forks; 5,892 installs; How it works: Host phone (mobile data) → Wi-Fi Direct (2.4 / 5 GHz group) → SOCKS5 proxy (runs on the phone) → tun2socks (Wintun VPN tunnel) → Laptops, phones (all traffic shared); languages: Kotlin 29%, TypeScript 26%, Python 23%, Other 22%.</desc>
   <style>
 @font-face {
   font-family: 'Space Grotesk';
@@ -28,13 +28,13 @@
   <text x="40.0" y="146.0" class="s" font-size="15" font-weight="400" fill="#5C6068">Wi-Fi Direct. No root, low latency.</text>
   <text x="40.0" y="182.0" class="m" font-size="11.5" font-weight="400" fill="#9A9EA6" letter-spacing="0.2">Kotlin · Python · SOCKS5 · tun2socks · Wintun</text>
   <g transform="translate(40.0 197.1) scale(0.875)" fill="none" stroke="#111113" stroke-width="1.4"><path d="M8 1.6l1.95 3.96 4.37.64-3.16 3.08.75 4.35L8 11.58l-3.91 2.05.75-4.35L1.68 6.2l4.37-.64z" stroke-linejoin="round"/></g>
-  <text x="60.3" y="210.0" class="s" font-size="14" font-weight="600" fill="#111113">63</text>
+  <text x="60.3" y="210.0" class="s" font-size="14" font-weight="600" fill="#111113">64</text>
   <text x="81.8" y="210.0" class="s" font-size="14" font-weight="400" fill="#9A9EA6">stars</text>
   <g transform="translate(136.6 197.1) scale(0.875)" fill="none" stroke="#111113" stroke-width="1.4"><circle cx="4.5" cy="3.5" r="1.7"/><circle cx="11.5" cy="3.5" r="1.7"/><circle cx="8" cy="12.5" r="1.7"/><path d="M4.5 5.2v1.3c0 1 .8 1.8 1.8 1.8h3.4c1 0 1.8-.8 1.8-1.8V5.2M8 8.3v2.5"/></g>
   <text x="156.9" y="210.0" class="s" font-size="14" font-weight="600" fill="#111113">4</text>
   <text x="170.2" y="210.0" class="s" font-size="14" font-weight="400" fill="#9A9EA6">forks</text>
   <g transform="translate(225.1 197.1) scale(0.875)" fill="none" stroke="#111113" stroke-width="1.4"><path d="M8 2v8.2M4.6 7l3.4 3.4L11.4 7M2.5 13.5h11" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <text x="245.4" y="210.0" class="s" font-size="14" font-weight="600" fill="#111113">5,820</text>
+  <text x="245.4" y="210.0" class="s" font-size="14" font-weight="600" fill="#111113">5,892</text>
   <text x="288.0" y="210.0" class="s" font-size="14" font-weight="400" fill="#9A9EA6">installs</text>
   <line x1="540" y1="34" x2="540" y2="214" stroke="#EEEFF1"/>
   <text x="572.0" y="48.0" class="m" font-size="10.5" font-weight="400" fill="#9A9EA6" letter-spacing="1.2">LANGUAGES</text>
