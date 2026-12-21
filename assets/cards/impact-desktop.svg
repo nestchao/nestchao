@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="362" viewBox="0 0 880 362" fill="none" role="img" aria-labelledby="title desc">
   <title id="title">Impact</title>
-  <desc id="desc">Installs: 6,150; Stars: 75; Profile Views: 305</desc>
+  <desc id="desc">Installs: 6,208; Stars: 75; Profile Views: 310</desc>
   <style>
 @font-face {
   font-family: 'Space Grotesk';
@@ -22,11 +22,11 @@
 </style>
   <rect x=".5" y=".5" width="879" height="361" rx="15.5" fill="#FFFFFF" stroke="#E7E8EA"/>
   <text x="40.0" y="46.0" class="m" font-size="11" font-weight="400" fill="#5C6068" letter-spacing="1.6">IMPACT</text>
-  <text x="840.0" y="46.0" class="m" font-size="10.5" font-weight="400" fill="#9A9EA6" text-anchor="end" letter-spacing="1.0">SYNCED 20 DEC 2026</text>
+  <text x="840.0" y="46.0" class="m" font-size="10.5" font-weight="400" fill="#9A9EA6" text-anchor="end" letter-spacing="1.0">SYNCED 21 DEC 2026</text>
   <line x1="40" y1="64" x2="840" y2="64" stroke="#EEEFF1"/>
   <g transform="translate(40.0 88.0) scale(0.875)" fill="none" stroke="#111113" stroke-width="1.4"><path d="M8 2v8.2M4.6 7l3.4 3.4L11.4 7M2.5 13.5h11" stroke-linecap="round" stroke-linejoin="round"/></g>
   <text x="62.0" y="100.0" class="m" font-size="11" font-weight="400" fill="#5C6068" letter-spacing="1.3">INSTALLS</text>
-  <text x="38.0" y="156.0" class="s" font-size="54" font-weight="300" fill="#111113" letter-spacing="-1.5">6,150</text>
+  <text x="38.0" y="156.0" class="s" font-size="54" font-weight="300" fill="#111113" letter-spacing="-1.5">6,208</text>
   <text x="40.0" y="182.0" class="s" font-size="12.5" font-weight="400" fill="#9A9EA6">release downloads on GitHub</text>
   <g transform="translate(330.7 88.0) scale(0.875)" fill="none" stroke="#111113" stroke-width="1.4"><path d="M8 1.6l1.95 3.96 4.37.64-3.16 3.08.75 4.35L8 11.58l-3.91 2.05.75-4.35L1.68 6.2l4.37-.64z" stroke-linejoin="round"/></g>
   <text x="352.7" y="100.0" class="m" font-size="11" font-weight="400" fill="#5C6068" letter-spacing="1.3">STARS</text>
@@ -35,7 +35,7 @@
   <line x1="306.6666666666667" y1="84" x2="306.6666666666667" y2="186" stroke="#EEEFF1"/>
   <g transform="translate(597.3 88.0) scale(0.875)" fill="none" stroke="#111113" stroke-width="1.4"><path d="M1.5 8s2.4-4.6 6.5-4.6S14.5 8 14.5 8s-2.4 4.6-6.5 4.6S1.5 8 1.5 8z" stroke-linejoin="round"/><circle cx="8" cy="8" r="2"/></g>
   <text x="619.3" y="100.0" class="m" font-size="11" font-weight="400" fill="#5C6068" letter-spacing="1.3">PROFILE VIEWS</text>
-  <text x="595.3" y="156.0" class="s" font-size="54" font-weight="300" fill="#111113" letter-spacing="-1.5">305</text>
+  <text x="595.3" y="156.0" class="s" font-size="54" font-weight="300" fill="#111113" letter-spacing="-1.5">310</text>
   <text x="597.3" y="182.0" class="s" font-size="12.5" font-weight="400" fill="#9A9EA6">visits to this profile</text>
   <line x1="573.3333333333334" y1="84" x2="573.3333333333334" y2="186" stroke="#EEEFF1"/>
   <line x1="40" y1="206" x2="840" y2="206" stroke="#EEEFF1"/>
@@ -43,7 +43,7 @@
   <text x="40.0" y="266.0" class="s" font-size="13.5" font-weight="400" fill="#111113">Hotspot Bypass VPN</text>
   <rect x="260" y="258" width="510" height="6" rx="3" fill="#F1F2F4"/>
   <rect x="260" y="258" width="510.0" height="6" rx="3" fill="#111113"/>
-  <text x="840.0" y="266.0" class="s" font-size="13.5" font-weight="500" fill="#111113" text-anchor="end">5,892</text>
+  <text x="840.0" y="266.0" class="s" font-size="13.5" font-weight="500" fill="#111113" text-anchor="end">5,944</text>
   <text x="40.0" y="292.0" class="s" font-size="13.5" font-weight="400" fill="#5C6068">SonicBrief</text>
   <rect x="260" y="284" width="510" height="6" rx="3" fill="#F1F2F4"/>
   <rect x="260" y="284" width="8.1" height="6" rx="3" fill="#9A9EA6"/>
@@ -54,6 +54,6 @@
   <text x="840.0" y="318.0" class="s" font-size="13.5" font-weight="500" fill="#111113" text-anchor="end">2</text>
   <text x="40.0" y="344.0" class="s" font-size="13.5" font-weight="400" fill="#5C6068">Other projects</text>
   <rect x="260" y="336" width="510" height="6" rx="3" fill="#F1F2F4"/>
-  <rect x="260" y="336" width="14.0" height="6" rx="3" fill="#9A9EA6"/>
-  <text x="840.0" y="344.0" class="s" font-size="13.5" font-weight="500" fill="#111113" text-anchor="end">162</text>
+  <rect x="260" y="336" width="14.4" height="6" rx="3" fill="#9A9EA6"/>
+  <text x="840.0" y="344.0" class="s" font-size="13.5" font-weight="500" fill="#111113" text-anchor="end">168</text>
 </svg>
