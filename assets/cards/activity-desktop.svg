@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="403" viewBox="0 0 880 403" fill="none" role="img" aria-labelledby="title desc">
   <title id="title">Activity</title>
-  <desc id="desc">Activity over the last 12 months: 742 commits, 1,728 contributions, current streak 1 days, longest streak 19 days, best day 181 contributions, 136 active days. Includes a contribution heatmap.</desc>
+  <desc id="desc">Activity over the last 12 months: 742 commits, 1,728 contributions, current streak 0 days, longest streak 19 days, best day 181 contributions, 136 active days. Includes a contribution heatmap.</desc>
   <style>
 @font-face {
   font-family: 'Space Grotesk';
@@ -35,8 +35,8 @@
   <line x1="240.0" y1="84" x2="240.0" y2="182" stroke="#EEEFF1"/>
   <g transform="translate(462.0 88.0) scale(0.875)" fill="none" stroke="#2F6FEB" stroke-width="1.4"><path d="M8 14.4c2.7 0 4.6-1.9 4.6-4.5 0-2.4-1.5-3.7-2.4-5.6-.4 1.5-1.2 2.3-2 2.6.2-2.2-.6-4.2-2.4-5.3.3 2.6-2.4 4.2-2.4 7.5 0 2.9 2 5.3 4.6 5.3z" stroke-linejoin="round"/></g>
   <text x="483.0" y="100.0" class="m" font-size="10.5" font-weight="400" fill="#5C6068" letter-spacing="1.2">CURRENT STREAK</text>
-  <text x="460.0" y="152.0" class="s" font-size="46" font-weight="300" fill="#111113" letter-spacing="-1.2">1</text>
-  <text x="483.5" y="152.0" class="s" font-size="15" font-weight="400" fill="#9A9EA6">day</text>
+  <text x="460.0" y="152.0" class="s" font-size="46" font-weight="300" fill="#111113" letter-spacing="-1.2">0</text>
+  <text x="490.5" y="152.0" class="s" font-size="15" font-weight="400" fill="#9A9EA6">days</text>
   <text x="462.0" y="178.0" class="s" font-size="12" font-weight="400" fill="#9A9EA6">days in a row, up to today</text>
   <line x1="440.0" y1="84" x2="440.0" y2="182" stroke="#EEEFF1"/>
   <g transform="translate(662.0 88.0) scale(0.875)" fill="none" stroke="#111113" stroke-width="1.4"><path d="M8 14.4c2.7 0 4.6-1.9 4.6-4.5 0-2.4-1.5-3.7-2.4-5.6-.4 1.5-1.2 2.3-2 2.6.2-2.2-.6-4.2-2.4-5.3.3 2.6-2.4 4.2-2.4 7.5 0 2.9 2 5.3 4.6 5.3z" stroke-linejoin="round"/></g>
@@ -424,8 +424,9 @@
   <rect x="812.7" y="330.9" width="12.1" height="12.1" rx="2.7" fill="#F1F2F4"/>
   <rect x="827.8" y="240.0" width="12.1" height="12.1" rx="2.7" fill="#B4B8BE"/>
   <rect x="827.8" y="255.2" width="12.1" height="12.1" rx="2.7" fill="#F1F2F4"/>
-  <rect x="827.8" y="270.3" width="12.1" height="12.1" rx="2.7" fill="#2F6FEB" fill-opacity="0.56"/>
+  <rect x="827.8" y="270.3" width="12.1" height="12.1" rx="2.7" fill="#DADCE0"/>
   <rect x="827.8" y="285.5" width="12.1" height="12.1" rx="2.7" fill="#F1F2F4"/>
+  <rect x="827.8" y="300.6" width="12.1" height="12.1" rx="2.7" fill="#F1F2F4"/>
   <text x="40.0" y="377.0" class="s" font-size="12" font-weight="400" fill="#9A9EA6">Best day 181 contributions  ·  136 active days</text>
   <text x="763.2" y="377.0" class="s" font-size="12" font-weight="400" fill="#9A9EA6">current streak</text>
   <rect x="747.2" y="368.0" width="10" height="10" rx="2.2" fill="#2F6FEB"/>
