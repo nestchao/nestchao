@@ -1,11 +1,11 @@
 {
   "activity": {
-    "active_days": 137,
-    "as_of": "2026-12-25",
+    "active_days": 139,
+    "as_of": "2026-12-26",
     "best_day": 181,
-    "commits": 742,
-    "contributions": 1729,
-    "current_streak": 1,
+    "commits": 773,
+    "contributions": 1765,
+    "current_streak": 3,
     "days": [
       [
         "2025-12-21",
@@ -1485,7 +1485,11 @@
       ],
       [
         "2026-12-25",
-        0
+        2
+      ],
+      [
+        "2026-12-26",
+        5
       ]
     ],
     "longest_streak": 19
@@ -1494,7 +1498,7 @@
     "Code-Context-Aggregator": 2,
     "DealFinder": 0,
     "ESG-Passport": 0,
-    "Hotspot-Bypass-VPN-Unlimited-Hotspot": 6216,
+    "Hotspot-Bypass-VPN-Unlimited-Hotspot": 6356,
     "Musical_Award_System": 0,
     "Odyssey_Travel_Package_Booking_App": 0,
     "Online_Shopping_System": 0,
@@ -1507,15 +1511,15 @@
     "ai-studio-bridge": 0,
     "code_gather": 3,
     "find-charge": 0,
-    "floatwin": 22,
+    "floatwin": 23,
     "malaysia-sign-language": 0,
     "nestchao": 0,
     "nestchao.github.io": 0,
-    "redmi-pad-se-87-root": 134,
+    "redmi-pad-se-87-root": 135,
     "study-assistant-website": 0
   },
   "followers": 13,
-  "installs": 6497,
+  "installs": 6639,
   "public_repos": 21,
   "repos": {
     "Code-Context-Aggregator": {
@@ -1540,54 +1544,58 @@
     },
     "Hotspot-Bypass-VPN-Unlimited-Hotspot": {
       "forks": 6,
-      "installs": 6216,
+      "installs": 6356,
       "languages": [
         [
           "Kotlin",
-          158368
+          341758
+        ],
+        [
+          "Go",
+          183584
         ],
         [
           "TypeScript",
-          145324
+          157688
         ],
         [
           "Python",
-          129409
+          148031
         ],
         [
           "CSS",
-          65790
-        ],
-        [
-          "Astro",
-          34903
+          64985
         ],
         [
           "JavaScript",
-          7645
+          52118
         ],
         [
-          "Shell",
-          4770
+          "Astro",
+          40003
         ],
         [
           "HTML",
-          2100
+          28736
+        ],
+        [
+          "PowerShell",
+          24195
+        ],
+        [
+          "Shell",
+          14185
+        ],
+        [
+          "Inno Setup",
+          8679
         ],
         [
           "Batchfile",
           1819
-        ],
-        [
-          "Inno Setup",
-          1766
-        ],
-        [
-          "PowerShell",
-          451
         ]
       ],
-      "pushed_at": "2026-12-20T09:06:18Z",
+      "pushed_at": "2026-12-26T07:25:31Z",
       "stars": 67
     },
     "SonicBrief": {
@@ -1798,6 +1806,6 @@
     }
   },
   "stars": 78,
-  "synced": "2026-12-25",
-  "views": 322
+  "synced": "2026-12-26",
+  "views": 350
 }
